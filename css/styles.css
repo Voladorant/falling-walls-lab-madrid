@@ -674,15 +674,16 @@ section.brickwall--hero .hero-panel > *, section.spot .hero-panel > * { max-widt
 @media (max-width: 860px) { .vt__cap { left: 0; transform: none; } }
 
 /* ---------- Portada: Temporada 2026 ----------
-   Las fotos se ven enteras: Madrid es 4:3 y las de Berlín 3:2.
+   Las fotos de Berlín se ven enteras (3:2). La de Madrid ya viene recortada por
+   arriba y por abajo en su propio archivo (--mad es su proporción).
    El ancho de la columna derecha sale de esas proporciones, para que la foto
    grande mida justo lo que miden las dos pequeñas más el texto (--txt). */
-.season { padding: 44px 0; }
-.season .wrap { display: grid; grid-template-columns: 186px minmax(0, 1fr); gap: 28px; }
-.season__head h2 { hyphens: none; font-size: 1.8rem; margin-bottom: 14px; }
-.season__head p { font-size: 1rem; line-height: 1.45; margin: 0 0 14px; }
-.season__grid { --txt: 94px; --gap: 24px; display: grid; column-gap: var(--gap); align-content: start;
-  grid-template-columns: minmax(0, 1fr) calc((100% - var(--gap) - var(--txt) * 4 / 3) * .36);
+.season { padding: 34px 0; }
+.season__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 24px; flex-wrap: wrap; margin-bottom: 18px; }
+.season__head h2 { font-size: clamp(1.5rem, 2.4vw, 1.8rem); margin: 0 0 4px; }
+.season__head p { font-size: 1rem; line-height: 1.45; margin: 0; }
+.season__grid { --mad: 1.8097; --txt: 72px; --gap: 24px; display: grid; column-gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr) calc((100% - var(--gap) - var(--txt) * var(--mad)) / (1 + var(--mad) * 4 / 3));
   grid-template-rows: auto var(--txt) auto auto; }
 .tile { color: var(--ink); display: grid; grid-template-rows: subgrid; grid-row: span 2; }
 .tile:hover { text-decoration: none; }
@@ -697,12 +698,10 @@ section.brickwall--hero .hero-panel > *, section.spot .hero-panel > * { max-widt
 .tile p { margin: 0; font-size: .95rem; line-height: 1.35; }
 .tile:hover h3 { color: var(--red); }
 @media (max-width: 1060px) {
-  /* Tableta: las tres fotos en fila, enteras y con la misma altura */
-  .season .wrap { display: block; }
-  .season__head { margin-bottom: 20px; }
-  .season__grid { grid-template-columns: minmax(0, 1.3333fr) minmax(0, 1.5fr) minmax(0, 1.5fr); grid-template-rows: auto auto; --gap: 16px; }
+  /* Tableta: las tres fotos en fila, con la misma altura */
+  .season__grid { grid-template-columns: minmax(0, 1.8097fr) minmax(0, 1.5fr) minmax(0, 1.5fr); grid-template-rows: auto auto; --gap: 16px; }
   .tile, .tile:first-child { grid-row: span 2; }
-  .tile:first-child .tile__img { grid-row: auto; aspect-ratio: 4 / 3; }
+  .tile:first-child .tile__img { grid-row: auto; aspect-ratio: var(--mad); }
 }
 @media (max-width: 640px) {
   .season__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 22px; }
