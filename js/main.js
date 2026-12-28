@@ -500,6 +500,10 @@
     var lineas = campos.filter(function (el) { return el.type !== "checkbox" && el.value.trim(); }).map(function (el) { return el.name + ": " + el.value.trim(); });
     location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(form.getAttribute("data-subject")) + "&body=" + encodeURIComponent(lineas.join("\n"));
   }
+  // «Pedir una sesión» lleva al formulario con el motivo ya elegido
+  document.querySelectorAll("[data-motivo]").forEach(function (a) {
+    a.addEventListener("click", function () { document.querySelector("[name=Motivo]").value = a.getAttribute("data-motivo"); });
+  });
   document.querySelectorAll("form[data-form]").forEach(function (form) {
     var inicio = Date.now(), campos = Array.prototype.filter.call(form.elements, function (el) { return /INPUT|TEXTAREA|SELECT/.test(el.tagName) && el.name !== "web"; });
     campos.forEach(function (el) {

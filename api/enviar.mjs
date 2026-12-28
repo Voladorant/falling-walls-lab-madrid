@@ -12,7 +12,8 @@ const FORMULARIOS = {
   },
   partners: {
     asunto: "Colaboración con Falling Walls Lab Madrid 2027",
-    campos: { Nombre: [100, true], "Organización": [150, true], Correo: [150, true], Mensaje: [1500, false] },
+    asuntos: { "Pedir una sesión de Walls That Speak": "Walls That Speak, petición de sesión" },
+    campos: { Motivo: [60, false], Nombre: [100, true], "Organización": [150, true], Correo: [150, true], Mensaje: [1500, false] },
   },
 };
 
@@ -72,7 +73,7 @@ export async function POST(request) {
         sender: { name: "Web Falling Walls Lab Madrid", email: CORREO_LAB },
         to: [{ email: CORREO_LAB }],
         replyTo: { email: valores.Correo, name: valores.Nombre },
-        subject: form.asunto,
+        subject: (form.asuntos && Object.hasOwn(form.asuntos, valores.Motivo) && form.asuntos[valores.Motivo]) || form.asunto,
         textContent: lineas.map(([k, v]) => `${k}: ${v}`).join("\n"),
         htmlContent: lineas.map(([k, v]) => `<p><strong>${k}</strong><br>${escapar(v).replace(/\n/g, "<br>")}</p>`).join(""),
       }),
