@@ -259,7 +259,7 @@
       box.appendChild(sticky);
       sticky.insertAdjacentHTML("beforeend", '<div class="ttl__progress" aria-hidden="true"><i></i></div>');
       var bar = sticky.querySelector(".ttl__progress i");
-      var per = window.innerWidth < 760 ? 70 : 55; // vh de scroll por año
+      var per = window.innerWidth < 760 ? 45 : 55; // vh de scroll por año
       box.style.height = "calc(" + (data.length * per) + "vh + 520px)";
       var onScroll = function () {
         var r = box.getBoundingClientRect(), total = box.offsetHeight - sticky.offsetHeight - 40;
@@ -542,6 +542,30 @@
     }, { rootMargin: "0px 0px -40px 0px" });
     animated.forEach(function (el) { io.observe(el); });
   } else animated.forEach(function (el) { el.classList.add("is-in"); });
+
+  /* ---------- Formato móvil (css/movil.css) ----------
+     Marcas de las tiras que se deslizan y botones que despliegan los bloques largos.
+     En ordenador están ocultos y no cambian nada. */
+  document.querySelectorAll(".season__grid, .vt ol, .benefits").forEach(function (tira) {
+    var marcas = document.createElement("div"), piezas = tira.children;
+    marcas.className = "tira solo-movil"; marcas.setAttribute("aria-hidden", "true");
+    marcas.innerHTML = Array.prototype.map.call(piezas, function (p, i) { return "<i" + (i ? "" : ' class="is-vista"') + "></i>"; }).join("");
+    tira.insertAdjacentElement("afterend", marcas);
+    tira.addEventListener("scroll", function () {
+      var paso = piezas[1].offsetLeft - piezas[0].offsetLeft, fin = tira.scrollLeft + tira.clientWidth >= tira.scrollWidth - 4;
+      var vista = fin ? piezas.length - 1 : Math.round(tira.scrollLeft / paso);
+      Array.prototype.forEach.call(marcas.children, function (m, i) { m.classList.toggle("is-vista", i <= vista); });
+    }, { passive: true });
+  });
+  function plegar(bloque, clase, texto) {
+    var boton = document.createElement("button");
+    boton.type = "button"; boton.className = "btn btn--line desplegar solo-movil"; boton.textContent = texto;
+    bloque.classList.add(clase);
+    bloque.insertAdjacentElement("afterend", boton);
+    boton.addEventListener("click", function () { bloque.classList.remove(clase); boton.remove(); });
+  }
+  document.querySelectorAll(".about-text__body").forEach(function (b) { plegar(b, "plegado--texto", t("Leer más")); });
+  document.querySelectorAll(".fotos").forEach(function (b) { if (b.children.length > 2) plegar(b, "plegado--fotos", t("Ver todas las fotos")); });
 
   /* ---------- Botones que abren un correo ---------- */
   // Los botones de Partners abren un correo con el asunto puesto. También bajan a Contacto,

@@ -795,3 +795,6 @@ section.brickwall--hero .hero-panel > *, section.spot .hero-panel > * { max-widt
 .legal p a:not(.btn), .legal li a, .small a, .intro a, .nota-datos a, .footer-note a { text-decoration: underline; }
 .section--grey a:not(.btn):not(.tile):not(.barra) { color: var(--red-dark); }
 .legal a { overflow-wrap: anywhere; }
+
+/* ---------- Piezas que solo existen en el móvil (ver movil.css) ---------- */
+.solo-movil { display: none; }
