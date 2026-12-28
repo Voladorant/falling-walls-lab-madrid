@@ -63,6 +63,7 @@ export async function POST(request) {
   if (demasiados(request.headers.get("x-real-ip") || "")) return responder(429, "limite");
 
   const lineas = Object.entries(valores).filter(([, v]) => v);
+  if (datos.idioma === "en") lineas.push(["Idioma", "Escribe desde la versión en inglés"]);
   lineas.push(["Privacidad", "Aceptada el " + new Date().toLocaleString("es-ES", { timeZone: "Europe/Madrid" })]);
 
   try {

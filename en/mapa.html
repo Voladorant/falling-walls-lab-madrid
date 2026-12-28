@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map of Labs around the world · Falling Walls Lab Madrid</title>
+  <meta name="description" content="91 Labs in 65 countries send their winners to the Global Finale in Berlin. Explore the Falling Walls Lab map.">
+  <link rel="canonical" href="https://falling-walls-lab-madrid.vercel.app/en/mapa.html">
+  <link rel="alternate" hreflang="es" href="https://falling-walls-lab-madrid.vercel.app/mapa.html">
+  <link rel="alternate" hreflang="en" href="https://falling-walls-lab-madrid.vercel.app/en/mapa.html">
+  <link rel="alternate" hreflang="x-default" href="https://falling-walls-lab-madrid.vercel.app/mapa.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Falling Walls Lab Madrid">
+  <meta property="og:title" content="Map of Labs around the world · Falling Walls Lab Madrid">
+  <meta property="og:description" content="91 Labs in 65 countries send their winners to the Global Finale in Berlin. Explore the Falling Walls Lab map.">
+  <meta property="og:url" content="https://falling-walls-lab-madrid.vercel.app/en/mapa.html">
+  <meta property="og:image" content="https://falling-walls-lab-madrid.vercel.app/assets/compartir-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Falling Walls Lab Madrid. Final on 28 May 2027 at the Young Academy of Spain">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e30613">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/barlow-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-head page-head--photo"><img class="page-head__bg" src="assets/fotos/fw25-089.jpg" srcset="assets/fotos/web/fw25-089-640.webp 640w, assets/fotos/web/fw25-089-1200.webp 1200w, assets/fotos/web/fw25-089-2000.webp 2000w" sizes="(max-width: 760px) 130vw, 100vw" alt="" aria-hidden="true">
+      <div class="wrap">
+        <h1>Map of Labs</h1>
+        <p class="intro">The winner of each Lab travels to Berlin to compete in the Global Finale. In Spain there are Labs in Madrid and Barcelona.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:40px">
+      <div class="wrap">
+        <div class="map-stats">
+          <div><b>91</b><span>Labs in 2026</span></div>
+          <div><b>65</b><span>Countries</span></div>
+          <div><b>3,100+</b><span>Applications</span></div>
+          <div><b>100</b><span>Finalists in Berlin</span></div>
+        </div>
+        <div class="seg map-filter" id="labSeg" role="group" aria-label="Filter by region"></div>
+        <div class="map-panel">
+          <div>
+            <div class="map-wrap" data-labmap></div>
+            <div class="map-legend">
+              <span><i style="background:var(--red)"></i>Labs in Spain</span>
+              <span><i style="background:var(--g80)"></i>Other Labs</span>
+              <span><i style="background:var(--red);box-shadow:0 0 0 3px var(--red-15)"></i>Berlin · Global Finale</span>
+            </div>
+          </div>
+          <div>
+            <p class="small" style="margin-bottom:10px"><b class="red" id="labCount">0</b> Labs · <b class="red" id="labCountries">0</b> countries on the map</p>
+            <div class="map-list" id="labList"></div>
+            <div class="lab-card" id="labCard"><h3>Choose a Lab</h3><p>Click on a point on the map or in the list to see its details and link.</p></div>
+          </div>
+        </div>
+        <p class="small" style="margin-top:24px">The map shows a selection of Labs published by the Falling Walls Foundation. See the full network at <a href="https://falling-walls.com/lab" target="_blank" rel="noopener">falling-walls.com/lab</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--red">
+      <div class="wrap split">
+        <div>
+          <h2>Which wall will your research break?</h2>
+          <p class="intro">Applications for Falling Walls Lab Madrid 2027 open in February.</p>
+        </div>
+        <div class="cta-row" style="margin:0"><a class="btn btn--white" href="en/inscripciones.html">Notify me</a></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/en.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

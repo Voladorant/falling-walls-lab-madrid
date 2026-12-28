@@ -6,6 +6,12 @@
 (function () {
   "use strict";
 
+  /* Las páginas en inglés están en en/ (las crea herramientas/generar_ingles.py) y sus
+     textos comunes en js/en.js. t() traduce un texto y pag() enlaza a la página del mismo idioma. */
+  var EN = document.documentElement.lang === "en";
+  function t(s) { return (EN && window.FW_EN && window.FW_EN[s]) || s; }
+  function pag(p) { return (EN ? "en/" : "") + p; }
+
   var CONFIG = {
     // Partidos en dos para que los robots de spam no los lean en el código
     email: ["fallingwallsspain", "gmail.com"].join("@"),
@@ -50,20 +56,27 @@
   function fotoSet(src) { return [640, 1200, 2000].map(function (w) { return fotoWeb(src, w) + " " + w + "w"; }).join(", "); }
 
   /* ---------- Cabecera ---------- */
+  // La página de error no tiene pareja, así que cambia de idioma llevando a la portada
+  var pareja = document.querySelector(".brickwall--404") || !/\.html$/.test(current) ? "index.html" : current;
+  var idiomas = '<div class="lang" role="group" aria-label="' + t("Idioma") + '">' + [["es", "Castellano", ""], ["en", "English", "en/"]].map(function (l) {
+    var este = (l[0] === "en") === EN;
+    return '<a href="' + l[2] + pareja + '" lang="' + l[0] + '" hreflang="' + l[0] + '" aria-label="' + l[1] + '"' + (este ? ' aria-current="true"' : "") + ">" + l[0].toUpperCase() + "</a>";
+  }).join("") + "</div>";
   var header =
-    '<a class="skip" href="#main">Saltar al contenido</a>' +
+    '<a class="skip" href="' + location.pathname + '#main">' + t("Saltar al contenido") + '</a>' +
     '<header class="site-header"><div class="wrap">' +
-      '<a class="brand" href="index.html"><img src="assets/logos/fwlab-madrid.png" alt="Falling Walls Lab Madrid" width="583" height="553"></a>' +
-      '<button class="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span><span></span></button>' +
-      '<nav class="nav" id="nav" aria-label="Principal"><ul>' +
-        NAV.map(function (n) { return '<li><a href="' + n.href + '"' + (n.href === current ? ' aria-current="page"' : "") + ">" + n.label + "</a></li>"; }).join("") +
-      '</ul><a class="btn" href="inscripciones.html">Inscripciones</a></nav>' +
+      '<a class="brand" href="' + pag("index.html") + '"><img src="assets/logos/fwlab-madrid.png" alt="Falling Walls Lab Madrid" width="583" height="553"></a>' +
+      '<button class="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="' + t("Abrir menú") + '"><span></span><span></span><span></span></button>' +
+      '<nav class="nav" id="nav" aria-label="' + t("Principal") + '"><ul>' +
+        NAV.map(function (n) { return '<li><a href="' + pag(n.href) + '"' + (n.href === current ? ' aria-current="page"' : "") + ">" + t(n.label) + "</a></li>"; }).join("") +
+      '</ul><a class="btn" href="' + pag("inscripciones.html") + '">' + t("Inscripciones") + '</a></nav>' +
+      idiomas +
     "</div></header>";
 
   /* ---------- Cinta de partners + pie ---------- */
-  var logoList = "<ul>" + PARTNERS.map(function (p) { return '<li' + (p.wide ? ' class="wide"' : "") + '><img src="' + p.src + '" alt="' + esc(p.alt) + '" loading="lazy"></li>'; }).join("") + "</ul>";
+  var logoList = "<ul>" + PARTNERS.map(function (p) { return '<li' + (p.wide ? ' class="wide"' : "") + '><img src="' + p.src + '" alt="' + esc(t(p.alt)) + '" loading="lazy"></li>'; }).join("") + "</ul>";
   var band =
-    '<section class="partners-band" aria-label="Organizan y apoyan"><div class="wrap"><p class="partners-band__title">Organizan y apoyan</p></div>' +
+    '<section class="partners-band" aria-label="' + t("Organizan y apoyan") + '"><div class="wrap"><p class="partners-band__title">' + t("Organizan y apoyan") + '</p></div>' +
     '<div class="marquee">' + logoList + logoList.replace(/<img /g, '<img aria-hidden="true" ').replace(/alt="[^"]*"/g, 'alt=""') + "</div></section>";
 
   var wallFade = '<div class="wall-fade" aria-hidden="true"><img src="assets/fotos/muro-1989-multitud.jpg" srcset="' + fotoSet("assets/fotos/muro-1989-multitud.jpg") + '" sizes="(max-width: 760px) 130vw, 100vw" alt="" width="2000" height="1248" loading="lazy"></div>';
@@ -71,28 +84,31 @@
     '<footer class="site-footer"><div class="wrap"><div class="footer-grid">' +
       "<div>" +
         '<h4>Falling Walls Lab Spain</h4>' +
-        '<p class="footer-note">Falling Walls Lab Madrid, Spain es un evento organizado de manera independiente. Los organizadores son socios independientes de la Falling Walls Foundation. <a href="el-lab.html#about">Sobre Falling Walls Lab</a></p>' +
+        '<p class="footer-note">' + t("Falling Walls Lab Madrid, Spain es un evento organizado de manera independiente. Los organizadores son socios independientes de la Falling Walls Foundation.") + ' <a href="' + pag("el-lab.html#about") + '">' + t("Sobre Falling Walls Lab") + '</a></p>' +
         '<div class="social">' +
           '<a href="' + CONFIG.instagram + '" target="_blank" rel="noopener" aria-label="Instagram">' + ICONS.ig + "</a>" +
           '<a href="' + CONFIG.linkedin + '" target="_blank" rel="noopener" aria-label="LinkedIn">' + ICONS.li + "</a>" +
           '<a href="' + CONFIG.youtube + '" target="_blank" rel="noopener" aria-label="YouTube">' + ICONS.yt + "</a>" +
-          '<a href="mailto:' + CONFIG.email + '" aria-label="Correo">' + ICONS.mail + "</a>" +
+          '<a href="mailto:' + CONFIG.email + '" aria-label="' + t("Correo") + '">' + ICONS.mail + "</a>" +
         "</div>" +
       "</div>" +
-      '<div><h4>Lab</h4><ul><li><a href="el-lab.html#about">Sobre Falling Walls Lab</a></li><li><a href="el-lab.html#historia">Nuestra historia</a></li><li><a href="inscripciones.html">Inscripciones</a></li></ul></div>' +
-      '<div><h4>Descubre</h4><ul><li><a href="ediciones.html">Ediciones</a></li><li><a href="mapa.html">Mapa de Labs</a></li><li><a href="partners.html">Hazte partner</a></li></ul></div>' +
-      "<div><h4>Contacto</h4><ul>" +
+      '<div><h4>Lab</h4><ul><li><a href="' + pag("el-lab.html#about") + '">' + t("Sobre Falling Walls Lab") + '</a></li><li><a href="' + pag("el-lab.html#historia") + '">' + t("Nuestra historia") + '</a></li><li><a href="' + pag("inscripciones.html") + '">' + t("Inscripciones") + '</a></li></ul></div>' +
+      '<div><h4>' + t("Descubre") + '</h4><ul><li><a href="' + pag("ediciones.html") + '">' + t("Ediciones") + '</a></li><li><a href="' + pag("mapa.html") + '">' + t("Mapa de Labs") + '</a></li><li><a href="' + pag("partners.html") + '">' + t("Hazte partner") + '</a></li></ul></div>' +
+      "<div><h4>" + t("Contacto") + "</h4><ul>" +
         '<li><a href="mailto:' + CONFIG.email + '">' + CONFIG.email + "</a></li>" +
         '<li><a href="mailto:' + CONFIG.emailMuseo + '">' + CONFIG.emailMuseo + "</a></li>" +
         '<li><a href="' + CONFIG.labInternacional + '" target="_blank" rel="noopener">falling-walls.com/lab ↗</a></li>' +
       "</ul></div>" +
     "</div>" +
     '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + " Falling Walls Lab Spain · Madrid</span>" +
-    '<span>Foto inferior, Berlín, noviembre de 1989</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></span></div>' +
+    '<span>' + t("Foto inferior, Berlín, noviembre de 1989") + '</span><span><a href="' + pag("aviso-legal.html") + '">' + t("Aviso legal") + '</a> · <a href="' + pag("terminos.html") + '">' + t("Términos y condiciones") + '</a> · <a href="' + pag("privacidad.html") + '">' + t("Privacidad") + '</a> · <a href="' + pag("cookies.html") + '">Cookies</a></span></div>' +
     "</div></footer>";
 
   var h = document.getElementById("site-header"); if (h) h.outerHTML = header;
   var f = document.getElementById("site-footer"); if (f) f.outerHTML = footer;
+
+  // Al cambiar de idioma se mantiene la pestaña abierta, por ejemplo la edición de 2024
+  document.querySelectorAll(".lang a").forEach(function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
 
   /* ---------- Correo de contacto en los textos ---------- */
   document.querySelectorAll("[data-mail]").forEach(function (el) {
@@ -105,7 +121,7 @@
     var open = toggle.getAttribute("aria-expanded") === "true";
     if (!open) nav.style.top = document.querySelector(".site-header").getBoundingClientRect().bottom + "px";
     toggle.setAttribute("aria-expanded", String(!open));
-    toggle.setAttribute("aria-label", open ? "Abrir menú" : "Cerrar menú");
+    toggle.setAttribute("aria-label", t(open ? "Abrir menú" : "Cerrar menú"));
     nav.classList.toggle("is-open", !open);
     document.body.style.overflow = open ? "" : "hidden";
   });
@@ -123,11 +139,11 @@
   if (!avisoVisto()) {
     var aviso = document.createElement("div");
     aviso.className = "consent";
-    aviso.setAttribute("role", "region"); aviso.setAttribute("aria-label", "Aviso de cookies");
+    aviso.setAttribute("role", "region"); aviso.setAttribute("aria-label", t("Aviso de cookies"));
     aviso.innerHTML =
-      "<h4>Tu privacidad</h4>" +
-      '<p>Esta web no usa cookies de analítica ni de publicidad. <a href="cookies.html">Más información</a></p>' +
-      '<div class="row"><button class="btn" type="button">Entendido</button></div>';
+      "<h4>" + t("Tu privacidad") + "</h4>" +
+      '<p>' + t("Esta web no usa cookies de analítica ni de publicidad.") + ' <a href="' + pag("cookies.html") + '">' + t("Más información") + "</a></p>" +
+      '<div class="row"><button class="btn" type="button">' + t("Entendido") + '</button></div>';
     document.body.appendChild(aviso);
     aviso.querySelector("button").addEventListener("click", function () {
       store(CONSENT_KEY, JSON.stringify({ t: Date.now() }));
@@ -141,9 +157,9 @@
     var lb = document.createElement("dialog");
     lb.className = "lightbox";
     lb.innerHTML = '<div class="lightbox__inner"><img alt=""><p></p></div>' +
-      '<button class="lightbox__close" type="button" aria-label="Cerrar">×</button>' +
-      '<button class="lightbox__prev" type="button" aria-label="Anterior">‹</button>' +
-      '<button class="lightbox__next" type="button" aria-label="Siguiente">›</button>';
+      '<button class="lightbox__close" type="button" aria-label="' + t("Cerrar") + '">×</button>' +
+      '<button class="lightbox__prev" type="button" aria-label="' + t("Anterior") + '">‹</button>' +
+      '<button class="lightbox__next" type="button" aria-label="' + t("Siguiente") + '">›</button>';
     document.body.appendChild(lb);
     var lbImg = lb.querySelector("img"), lbCap = lb.querySelector("p"), idx = 0, grupo = zoomables;
     function caption(img) { var fc = img.closest("figure") && img.closest("figure").querySelector("figcaption"); return (fc && fc.textContent) || img.alt || ""; }
@@ -388,17 +404,6 @@
     io2.observe(box);
   });
 
-  /* ---------- Cuenta atrás hasta la apertura ---------- */
-  document.querySelectorAll("[data-countdown]").forEach(function (box) {
-    var end = new Date(box.getAttribute("data-countdown")).getTime();
-    function tick() {
-      var s = Math.max(0, Math.floor((end - Date.now()) / 1000));
-      var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-      Object.keys(v).forEach(function (k) { var el = box.querySelector('[data-u="' + k + '"]'); if (el) el.textContent = k === "d" ? v[k] : String(v[k]).padStart(2, "0"); });
-    }
-    tick(); setInterval(tick, 1000);
-  });
-
   /* ---------- Foco de luz que sigue al cursor (Partners) ---------- */
   document.querySelectorAll("[data-spot]").forEach(function (box) {
     var col = box.querySelector(".spot__color"), last = 0, t0 = performance.now();
@@ -414,22 +419,23 @@
     })(t0);
   });
 
-  /* ---------- Carrusel ---------- */  document.querySelectorAll("[data-carousel]").forEach(function (c) {
-    var t = c.querySelector(".carousel__track");
+  /* ---------- Carrusel ---------- */
+  document.querySelectorAll("[data-carousel]").forEach(function (c) {
+    var pista = c.querySelector(".carousel__track");
     // Flechas grandes sobre las fotos, como en falling-walls.com
     var stage = document.createElement("div"); stage.className = "carousel__stage";
-    t.parentNode.insertBefore(stage, t); stage.appendChild(t);
+    pista.parentNode.insertBefore(stage, pista); stage.appendChild(pista);
     var chev = function (d) { return '<svg viewBox="0 0 20 40" aria-hidden="true"><path d="' + (d < 0 ? "M17 2 3 20l14 18" : "M3 2l14 18L3 38") + '" fill="none" stroke="#fff" stroke-width="2.5"/></svg>'; };
     [-1, 1].forEach(function (d) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "carousel__arrow carousel__arrow--" + (d < 0 ? "prev" : "next");
-      b.setAttribute("aria-label", d < 0 ? "Anterior" : "Siguiente"); b.innerHTML = chev(d);
-      b.addEventListener("click", function () { t.scrollBy({ left: d * t.clientWidth * 0.8, behavior: "smooth" }); });
+      b.setAttribute("aria-label", t(d < 0 ? "Anterior" : "Siguiente")); b.innerHTML = chev(d);
+      b.addEventListener("click", function () { pista.scrollBy({ left: d * pista.clientWidth * 0.8, behavior: "smooth" }); });
       stage.appendChild(b);
     });
     var prev = stage.querySelector(".carousel__arrow--prev"), next = stage.querySelector(".carousel__arrow--next");
-    function edges() { prev.disabled = t.scrollLeft < 8; next.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 8; }
-    t.addEventListener("scroll", edges, { passive: true }); window.addEventListener("resize", edges); edges();
+    function edges() { prev.disabled = pista.scrollLeft < 8; next.disabled = pista.scrollLeft + pista.clientWidth > pista.scrollWidth - 8; }
+    pista.addEventListener("scroll", edges, { passive: true }); window.addEventListener("resize", edges); edges();
   });
 
   /* ---------- Pestañas ---------- */
@@ -437,7 +443,7 @@
     var btns = box.querySelectorAll('[role="tab"]');
     function show(b) {
       btns.forEach(function (x) { var on = x === b; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
-      try { history.replaceState(null, "", "#" + b.id); } catch (e) {}
+      try { history.replaceState(null, "", location.pathname + "#" + b.id); } catch (e) {}
     }
     btns.forEach(function (b, i) {
       b.addEventListener("click", function () { show(b); });
@@ -455,7 +461,7 @@
     var to = parseFloat(el.getAttribute("data-count")), pre = el.getAttribute("data-prefix") || "", suf = el.getAttribute("data-suffix") || "", t0 = performance.now();
     (function step(t) {
       var p = Math.min((t - t0) / 1600, 1), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = pre + Math.round(to * e).toLocaleString("es-ES") + suf;
+      el.textContent = pre + Math.round(to * e).toLocaleString(EN ? "en-GB" : "es-ES") + suf;
       if (p < 1) requestAnimationFrame(step);
     })(t0);
   }
@@ -478,9 +484,9 @@
   var CORREO_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function fallo(el) {
     var v = el.value.trim();
-    if (el.type === "checkbox") return el.required && !el.checked ? "Marca la casilla para poder continuar." : "";
-    if (el.required && !v) return el.type === "email" ? "Escribe tu correo." : "Rellena este campo.";
-    if (el.type === "email" && v && !CORREO_OK.test(v)) return "Revisa el correo. Debe ser como nombre@dominio.es.";
+    if (el.type === "checkbox") return el.required && !el.checked ? t("Marca la casilla para poder continuar.") : "";
+    if (el.required && !v) return el.type === "email" ? t("Escribe tu correo.") : t("Rellena este campo.");
+    if (el.type === "email" && v && !CORREO_OK.test(v)) return t("Revisa el correo. Debe ser como nombre@dominio.es.");
     return "";
   }
   function marcar(el, texto) {
@@ -504,6 +510,27 @@
   document.querySelectorAll("[data-motivo]").forEach(function (a) {
     a.addEventListener("click", function () { document.querySelector("[name=Motivo]").value = a.getAttribute("data-motivo"); });
   });
+
+  /* ---------- Arco de piezas y muro de preguntas (Partners) ---------- */
+  document.querySelectorAll("[data-arco]").forEach(function (arco) {
+    if (!("IntersectionObserver" in window)) return;
+    arco.classList.add("va-a-caer");
+    var ioArco = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { ioArco.disconnect(); arco.classList.remove("va-a-caer"); arco.classList.add("cae"); }
+    }, { threshold: 0.35 });
+    ioArco.observe(arco);
+  });
+  document.querySelectorAll("[data-muro]").forEach(function (muro) {
+    var piezas = muro.querySelectorAll("button.muro__pieza"), tuya = muro.querySelector("[data-pregunta]"), campo = muro.querySelector("input"), vacia = tuya.textContent;
+    piezas.forEach(function (p) {
+      p.addEventListener("click", function () { piezas.forEach(function (x) { x.classList.toggle("is-on", x === p && !p.classList.contains("is-on")); }); });
+    });
+    // Lo que se escribe aparece en el muro. No se guarda ni se envía hasta mandar el formulario
+    campo.addEventListener("input", function () { tuya.textContent = campo.value.trim() || vacia; tuya.parentNode.classList.toggle("is-on", !!campo.value.trim()); });
+    muro.querySelector("[data-lleva-pregunta]").addEventListener("click", function () {
+      if (campo.value.trim()) document.querySelector("[name=Mensaje]").value = t("Nuestra pregunta para el muro es") + (EN ? " “" : " «") + campo.value.trim() + (EN ? "”" : "»");
+    });
+  });
   document.querySelectorAll("form[data-form]").forEach(function (form) {
     var inicio = Date.now(), campos = Array.prototype.filter.call(form.elements, function (el) { return /INPUT|TEXTAREA|SELECT/.test(el.tagName) && el.name !== "web"; });
     campos.forEach(function (el) {
@@ -515,7 +542,7 @@
       if (form.elements.web.value || Date.now() - inicio < 3000) return;
       var malos = campos.filter(function (el) { var t = fallo(el); marcar(el, t); return t; });
       if (malos.length) { malos[0].focus(); return; }
-      var boton = form.querySelector("button[type=submit]"), datos = { formulario: form.getAttribute("data-form"), web: form.elements.web.value };
+      var boton = form.querySelector("button[type=submit]"), datos = { formulario: form.getAttribute("data-form"), web: form.elements.web.value, idioma: EN ? "en" : "es" };
       campos.forEach(function (el) { datos[el.name] = el.type === "checkbox" ? el.checked : el.value.trim(); });
       mensaje(form, "");
       boton.disabled = true;
@@ -546,7 +573,7 @@
   function pintarMapa() {
     var labs = window.FW_LABS, compact = mapBox.hasAttribute("data-compact");
     var W = 960, H = 470, BERLIN = [13.405, 52.52];
-    var svg = d3.select(mapBox).append("svg").attr("class", "map").attr("viewBox", "0 0 " + W + " " + H).attr("role", "img").attr("aria-label", "Mapa de Falling Walls Labs con rutas hacia Berlín");
+    var svg = d3.select(mapBox).append("svg").attr("class", "map").attr("viewBox", "0 0 " + W + " " + H).attr("role", "img").attr("aria-label", t("Mapa de Falling Walls Labs con rutas hacia Berlín"));
     var tip = d3.select(mapBox).append("div").attr("class", "map-tip");
     var proj = d3.geoNaturalEarth1().scale(178).translate([W / 2 - 10, H / 2 + 30]);
     var path = d3.geoPath(proj);
@@ -563,7 +590,7 @@
     function showTip(l) {
       if (!l) return;
       var p = proj([l.lon, l.lat]), r = mapBox.querySelector("svg").getBoundingClientRect(), k = r.width / W;
-      tip.html(esc(l.nombre) + "<small>" + esc(l.pais) + "</small>").style("left", p[0] * k + "px").style("top", p[1] * k + "px").classed("is-on", true);
+      tip.html(esc(l.nombre) + "<small>" + esc(t(l.pais)) + "</small>").style("left", p[0] * k + "px").style("top", p[1] * k + "px").classed("is-on", true);
       gLab.selectAll(".lab").classed("is-active", function (d) { return d === l; });
       gArc.selectAll(".arc").style("opacity", function (d) { return d === l ? 1 : .15; }).style("stroke-width", function (d) { return d === l ? 2.5 : 1.2; });
       if (listEl) listEl.querySelectorAll("button").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-n") === l.nombre); });
@@ -585,10 +612,10 @@
       var b = proj(BERLIN);
       gTop.append("circle").attr("class", "pulse").attr("cx", b[0]).attr("cy", b[1]).attr("r", 6);
       gTop.append("circle").attr("class", "berlin").attr("cx", b[0]).attr("cy", b[1]).attr("r", 7);
-      gTop.append("text").attr("class", "berlin-label").attr("x", b[0] + 11).attr("y", b[1] - 8).text("Berlín · Global Finale");
+      gTop.append("text").attr("class", "berlin-label").attr("x", b[0] + 11).attr("y", b[1] - 8).text(t("Berlín · Global Finale"));
       data.filter(function (d) { return d.es; }).forEach(function (d) { var p = proj([d.lon, d.lat]); gTop.append("circle").attr("class", "pulse").attr("cx", p[0]).attr("cy", p[1]).attr("r", 5); });
-      if (listEl) listEl.innerHTML = data.slice().sort(function (a, b) { return (b.es ? 1 : 0) - (a.es ? 1 : 0) || a.pais.localeCompare(b.pais, "es"); })
-        .map(function (l) { return '<button type="button" data-n="' + esc(l.nombre) + '">' + esc(l.nombre) + "<span>" + esc(l.pais) + "</span></button>"; }).join("");
+      if (listEl) listEl.innerHTML = data.slice().sort(function (a, b) { return (b.es ? 1 : 0) - (a.es ? 1 : 0) || t(a.pais).localeCompare(t(b.pais), EN ? "en" : "es"); })
+        .map(function (l) { return '<button type="button" data-n="' + esc(l.nombre) + '">' + esc(l.nombre) + "<span>" + esc(t(l.pais)) + "</span></button>"; }).join("");
       var n = document.getElementById("labCount"), c = document.getElementById("labCountries");
       if (n) n.textContent = data.length;
       if (c) c.textContent = new Set(data.map(function (d) { return d.pais; })).size;
@@ -601,11 +628,11 @@
       var url = l.url || "https://falling-walls.com/lab/apply";
       cardEl.hidden = false;
       cardEl.innerHTML = "<h3>Falling Walls Lab " + esc(l.nombre) + "</h3>" +
-        "<p>" + esc(l.pais) + " · " + esc(l.region) + (l.host ? " · " + esc(l.host) : "") + "</p>" +
+        "<p>" + esc(t(l.pais)) + " · " + esc(t(l.region)) + (l.host ? " · " + esc(t(l.host)) : "") + "</p>" +
         '<div class="cta-row" style="margin:0">' +
-          '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + (l.url ? "Ver Lab" : "Ver Labs en falling-walls.com") + " ↗</a>" +
-          (l.email ? '<a class="btn btn--line" href="mailto:' + esc(l.email) + '">Contactar</a>' : "") +
-          (l.es && l.nombre.indexOf("Madrid") === 0 ? '<a class="btn btn--line" href="inscripciones.html">Inscripciones</a>' : "") +
+          '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + t(l.url ? "Ver Lab" : "Ver Labs en falling-walls.com") + " ↗</a>" +
+          (l.email ? '<a class="btn btn--line" href="mailto:' + esc(l.email) + '">' + t("Contactar") + "</a>" : "") +
+          (l.es && l.nombre.indexOf("Madrid") === 0 ? '<a class="btn btn--line" href="' + pag("inscripciones.html") + '">' + t("Inscripciones") + "</a>" : "") +
         "</div>";
       if (window.FW_fixLab) window.FW_fixLab(cardEl);
     }
@@ -617,7 +644,7 @@
     }
     if (segEl) {
       var regions = ["Todas"].concat(Array.from(new Set(labs.map(function (l) { return l.region; }))));
-      segEl.innerHTML = regions.map(function (r, i) { return '<button type="button" aria-pressed="' + (i === 0) + '" data-r="' + r + '">' + r + "</button>"; }).join("");
+      segEl.innerHTML = regions.map(function (r, i) { return '<button type="button" aria-pressed="' + (i === 0) + '" data-r="' + r + '">' + t(r) + "</button>"; }).join("");
       segEl.addEventListener("click", function (e) {
         var b = e.target.closest("button"); if (!b) return;
         segEl.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
@@ -625,6 +652,6 @@
         draw(r === "Todas" ? labs : labs.filter(function (l) { return l.region === r; }));
       });
     }
-    if (compact) svg.on("click", function () { location.href = "mapa.html"; }).style("cursor", "pointer");
+    if (compact) svg.on("click", function () { location.href = pag("mapa.html"); }).style("cursor", "pointer");
   }
 })();
