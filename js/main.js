@@ -185,6 +185,7 @@
       if (e.target.closest(".lightbox__next")) return open(idx + 1);
       if (e.target.closest(".lightbox__close") || e.target === lb || e.target.classList.contains("lightbox__inner")) lb.close();
     });
+    lb.addEventListener("close", function () { var tira = grupo[idx].closest(".carousel"); if (tira && tira.irA) tira.irA(idx); });
     lb.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") open(idx - 1); if (e.key === "ArrowRight") open(idx + 1); });
   }
 
@@ -408,23 +409,95 @@
     })(t0);
   });
 
-  /* ---------- Carrusel ---------- */
+  /* ---------- «En imágenes», tira de fotos que se arrastra ----------
+     La posición dice qué foto está activa. La primera queda pegada al margen izquierdo y la
+     última al derecho, así que nunca hay huecos. Se mueve con ratón, dedo, flechas o ladrillos. */
   document.querySelectorAll("[data-carousel]").forEach(function (c) {
-    var pista = c.querySelector(".carousel__track");
-    // Flechas grandes sobre las fotos, como en falling-walls.com
-    var stage = document.createElement("div"); stage.className = "carousel__stage";
-    pista.parentNode.insertBefore(stage, pista); stage.appendChild(pista);
-    var chev = function (d) { return '<svg viewBox="0 0 20 40" aria-hidden="true"><path d="' + (d < 0 ? "M17 2 3 20l14 18" : "M3 2l14 18L3 38") + '" fill="none" stroke="#fff" stroke-width="2.5"/></svg>'; };
-    [-1, 1].forEach(function (d) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "carousel__arrow carousel__arrow--" + (d < 0 ? "prev" : "next");
-      b.setAttribute("aria-label", t(d < 0 ? "Anterior" : "Siguiente")); b.innerHTML = chev(d);
-      b.addEventListener("click", function () { pista.scrollBy({ left: d * pista.clientWidth * 0.8, behavior: "smooth" }); });
-      stage.appendChild(b);
+    var pista = c.querySelector(".carousel__track"), fotos = Array.prototype.slice.call(pista.children), n = fotos.length;
+    var imgs = fotos.map(function (f) { return f.querySelector("img"); });
+    var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var activa = -1, metas = [], arrastre = null, movido = false, pendiente = false, reposo = null, tocando = false, toque = null;
+    var pie = document.createElement("div"), ladrillos = document.createElement("div");
+    var flecha = function (d) { return '<svg viewBox="0 0 20 40" aria-hidden="true"><path d="' + (d < 0 ? "M17 2 3 20l14 18" : "M3 2l14 18L3 38") + '" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>'; };
+    pie.className = "carousel__pie"; ladrillos.className = "carousel__ladrillos";
+    pie.innerHTML = '<p class="carousel__texto" aria-live="polite"></p><div class="carousel__nav"><button type="button" aria-label="' + t("Anterior") + '">' + flecha(-1) + '</button><button type="button" aria-label="' + t("Siguiente") + '">' + flecha(1) + "</button></div>";
+    ladrillos.innerHTML = fotos.map(function (f, i) { return '<button type="button" tabindex="-1" aria-label="' + t("Foto") + " " + (i + 1) + '"></button>'; }).join("");
+    pista.after(pie, ladrillos);
+    c.classList.add("is-viva");
+    var texto = pie.querySelector("p"), nav = pie.querySelectorAll("button"), marcas = ladrillos.querySelectorAll("button");
+
+    function medir() {
+      var lado = parseFloat(getComputedStyle(pista).paddingLeft), libre = pista.clientWidth - 2 * lado, x0 = fotos[0].offsetLeft;
+      metas = fotos.map(function (f, i) { return f.offsetLeft - x0 - (n > 1 ? i / (n - 1) : 0) * (libre - f.offsetWidth); });
+    }
+    function ir(i, ya) {
+      i = Math.max(0, Math.min(n - 1, i));
+      pista.scrollTo({ left: metas[i], behavior: ya || quieto ? "auto" : "smooth" });
+    }
+    function pintar() {
+      pendiente = false;
+      var x = pista.scrollLeft, k = 0;
+      while (k < n - 2 && x > metas[k + 1]) k++;
+      var foco = n > 1 ? k + Math.max(0, Math.min(1, (x - metas[k]) / (metas[k + 1] - metas[k]))) : 0;
+      imgs.forEach(function (im, i) { im.style.setProperty("--f", Math.max(0, 1 - Math.abs(i - foco)).toFixed(3)); });
+      var nueva = Math.round(foco);
+      if (nueva === activa) return;
+      activa = nueva;
+      var cap = fotos[activa].querySelector("figcaption");
+      texto.innerHTML = "<span>" + esc(cap ? cap.textContent : "") + "</span><small>" + (activa + 1) + " / " + n + "</small>";
+      fotos.forEach(function (f, i) { f.classList.toggle("is-activa", i === activa); imgs[i].tabIndex = i === activa ? 0 : -1; });
+      marcas.forEach(function (m, i) { m.classList.toggle("is-vista", i <= activa); });
+      nav[0].disabled = activa === 0; nav[1].disabled = activa === n - 1;
+    }
+    // Al soltar, la foto más cercana termina de encajar
+    function encajar() { clearTimeout(reposo); reposo = setTimeout(function () { 
+      if (arrastre || tocando) return;
+      // Con el dedo basta un gesto corto para pasar de foto
+      var dx = toque ? pista.scrollLeft - toque.left : 0, i = toque && activa === toque.desde && Math.abs(dx) > 30 ? activa + (dx > 0 ? 1 : -1) : activa;
+      toque = null;
+      if (Math.abs(pista.scrollLeft - metas[Math.max(0, Math.min(n - 1, i))]) > 2) ir(i);
+    }, 140); }
+    pista.addEventListener("scroll", function () { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } encajar(); }, { passive: true });
+    pista.addEventListener("touchstart", function () { tocando = true; toque = { left: pista.scrollLeft, desde: activa }; }, { passive: true });
+    ["touchend", "touchcancel"].forEach(function (ev) { pista.addEventListener(ev, function () { tocando = false; encajar(); }, { passive: true }); });
+
+    // Arrastrar con el ratón. En pantallas táctiles ya lo hace el navegador
+    pista.addEventListener("pointerdown", function (e) {
+      movido = false;
+      if (e.pointerType === "mouse" && e.button === 0) arrastre = { x: e.clientX, left: pista.scrollLeft, desde: activa };
     });
-    var prev = stage.querySelector(".carousel__arrow--prev"), next = stage.querySelector(".carousel__arrow--next");
-    function edges() { prev.disabled = pista.scrollLeft < 8; next.disabled = pista.scrollLeft + pista.clientWidth > pista.scrollWidth - 8; }
-    pista.addEventListener("scroll", edges, { passive: true }); window.addEventListener("resize", edges); edges();
+    window.addEventListener("pointermove", function (e) {
+      if (!arrastre) return;
+      var dx = e.clientX - arrastre.x;
+      if (!movido && Math.abs(dx) < 6) return;
+      movido = true; pista.classList.add("is-arrastrando");
+      pista.scrollLeft = arrastre.left - dx;
+    });
+    function soltar(e) {
+      if (!arrastre) return;
+      var dx = e.clientX - arrastre.x, desde = arrastre.desde;
+      arrastre = null; pista.classList.remove("is-arrastrando");
+      if (movido) ir(activa === desde && Math.abs(dx) > 50 ? desde + (dx < 0 ? 1 : -1) : activa);
+    }
+    window.addEventListener("pointerup", soltar); window.addEventListener("pointercancel", soltar);
+    pista.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+    // La foto en color se abre a pantalla completa (visor de imágenes). Las demás pasan a ser la activa
+    pista.addEventListener("click", function (e) {
+      var i = imgs.indexOf(e.target);
+      if (movido || (i >= 0 && i !== activa)) { e.stopPropagation(); if (!movido) ir(i); }
+      movido = false;
+    }, true);
+    pista.addEventListener("keydown", function (e) {
+      var i = e.key === "ArrowRight" ? activa + 1 : e.key === "ArrowLeft" ? activa - 1 : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : -1;
+      if (i < 0 || i >= n) return;
+      e.preventDefault(); imgs[i].focus({ preventScroll: true }); ir(i);
+    });
+    nav[0].addEventListener("click", function () { ir(activa - 1); }); nav[1].addEventListener("click", function () { ir(activa + 1); });
+    marcas.forEach(function (m, i) { m.addEventListener("click", function () { ir(i); }); });
+    c.irA = function (i) { ir(i, true); }; // al cerrar el visor, la tira queda en la última foto vista
+    window.addEventListener("resize", function () { var i = activa; medir(); ir(i, true); });
+    medir(); pintar();
   });
 
   /* ---------- Pestañas ---------- */
