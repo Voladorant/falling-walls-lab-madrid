@@ -389,7 +389,7 @@ button.muro__pieza { cursor: pointer; }
 .brickwall__msg h2 { color: #fff; margin: 0 0 6px; }
 .brickwall__msg p { margin: 0; font-family: var(--sub); font-size: 1.2rem; }
 .brickwall__grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-template-rows: repeat(var(--rows), 1fr); }
-.brick { background-image: url("../assets/fotos/muro-1961.webp"); background-repeat: no-repeat; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); transition: transform 1.1s cubic-bezier(.55,0,.75,.3), opacity 1.1s ease-in; will-change: transform; cursor: crosshair; }
+.brick { background-repeat: no-repeat; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); transition: transform 1.1s cubic-bezier(.55,0,.75,.3), opacity 1.1s ease-in; will-change: transform; cursor: crosshair; }
 .brick.is-down { transform: translateY(var(--fall, 140%)) rotate(var(--rot, 12deg)); opacity: 0; pointer-events: none; }
 .brickwall__redo { position: absolute; top: 14px; right: 14px; z-index: 2; background: #fff; color: var(--red); border: 0; font: 700 .95rem var(--sub); padding: 8px 12px; cursor: pointer; opacity: 0; transition: opacity .4s 1.6s; }
 .brickwall.is-open .brickwall__redo { opacity: 1; }

@@ -348,12 +348,10 @@
   window.FW_fixLab();
 
   /* ---------- Muro de ladrillos que se derrumba ----------
-     data-brickwall          → cae solo al verlo (y al pasar el ratón)
      data-brickwall="click"  → cae al hacer clic, desde el punto pulsado
      data-wall-img / data-wall-ratio → foto del muro (se ajusta sin deformarse) */
   document.querySelectorAll("[data-brickwall]").forEach(function (box) {
     var grid = box.querySelector(".brickwall__grid");
-    var clickMode = box.getAttribute("data-brickwall") === "click";
     var img = box.getAttribute("data-wall-img"), ratio = parseFloat(box.getAttribute("data-wall-ratio")) || 1.5;
     var wallY = parseFloat(box.getAttribute("data-wall-y")); if (isNaN(wallY)) wallY = 0.5; // 0 = arriba, 0.5 = centro
     var narrow = window.innerWidth < 700, cols = narrow ? 6 : 10, rows = narrow ? 5 : 4;
@@ -365,7 +363,6 @@
       if (img) b.style.backgroundImage = 'url("' + img + '")';
       b.style.setProperty("--rot", (Math.random() * 50 - 25).toFixed(0) + "deg");
       b.style.setProperty("--fall", (120 + Math.random() * 120).toFixed(0) + "%");
-      if (!clickMode) b.addEventListener("mouseenter", function () { this.classList.add("is-down"); });
       grid.appendChild(b); bricks.push(b);
     }
     // Recorta la foto como "cover": cada ladrillo muestra su trozo exacto, sin estirar
@@ -382,26 +379,18 @@
     layout(); window.addEventListener("resize", layout);
     function knockDown(cx, cy) {
       box.classList.add("is-open");
-      if (cx == null) { cx = (cols - 1) / 2; cy = (rows - 1) / 2; }
       bricks.forEach(function (b) {
         var d = Math.hypot(b.dataset.c - cx, (b.dataset.r - cy) * 1.6);
         setTimeout(function () { b.classList.add("is-down"); }, d * 130 + Math.random() * 160);
       });
     }
-    function rebuild() { box.classList.remove("is-open"); bricks.forEach(function (b) { b.classList.remove("is-down"); }); if (!clickMode) setTimeout(knockDown, 1600); }
+    function rebuild() { box.classList.remove("is-open"); bricks.forEach(function (b) { b.classList.remove("is-down"); }); }
     box.querySelector(".brickwall__redo").addEventListener("click", function (e) { e.stopPropagation(); rebuild(); });
-    if (clickMode) {
-      box.addEventListener("click", function (e) {
-        if (box.classList.contains("is-open") || e.target.closest(".brickwall__redo")) return;
-        var rc = box.getBoundingClientRect();
-        knockDown((e.clientX - rc.left) / rc.width * cols - .5, (e.clientY - rc.top) / rc.height * rows - .5);
-      });
-      return;
-    }
-    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) { bricks.forEach(function (b) { b.classList.add("is-down"); }); box.classList.add("is-open"); return; }
-    var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io2.disconnect(); setTimeout(knockDown, 500); } }, { threshold: 0.55 });
-    io2.observe(box);
+    box.addEventListener("click", function (e) {
+      if (box.classList.contains("is-open") || e.target.closest(".brickwall__redo")) return;
+      var rc = box.getBoundingClientRect();
+      knockDown((e.clientX - rc.left) / rc.width * cols - .5, (e.clientY - rc.top) / rc.height * rows - .5);
+    });
   });
 
   /* ---------- Foco de luz que sigue al cursor (Partners) ---------- */
