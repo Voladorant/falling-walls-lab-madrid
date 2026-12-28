@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <script>if (document.documentElement.lang === "es" && location.pathname.indexOf("/en/") === 0) location.replace("/en/404.html");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · Falling Walls Lab Madrid</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#e30613">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/barlow-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="brickwall brickwall--hero brickwall--404" data-brickwall="click" data-wall-img="assets/fotos/web/muro-1989-multitud-2000.webp" data-wall-ratio="1.6026">
+      <img class="brickwall__behind" src="assets/fotos/fw25-062.jpg" srcset="assets/fotos/web/fw25-062-640.webp 640w, assets/fotos/web/fw25-062-1200.webp 1200w, assets/fotos/web/fw25-062-2000.webp 2000w" sizes="(max-width: 760px) 130vw, 100vw" alt="Escenario de Falling Walls con el lema Which are the next walls to fall?" width="2000" height="1333">
+      <div class="brickwall__grid" aria-hidden="true"></div>
+      <div class="hero-panel">
+        <span class="hero__status">Error 404</span>
+        <h1 class="hero__title">Aquí hay un muro</h1>
+        <p>Esta página no existe o ha cambiado de sitio.</p>
+        <div class="cta-row"><a class="btn btn--white" href="index.html">Ir a la portada</a></div>
+      </div>
+      <button class="brickwall__hint" type="button">Haz clic para romper el muro</button>
+      <button class="brickwall__redo" type="button">↺ Levantar el muro otra vez</button>
+      <div class="brickwall__msg"><h2>Muro roto</h2><p>Ahora puedes seguir por la <a href="index.html">portada</a>, las <a href="ediciones.html">ediciones</a> o las <a href="inscripciones.html">inscripciones</a>.</p></div>
+      <small class="brickwall__credit">Berlín, noviembre de 1989</small>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

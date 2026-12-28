@@ -3,10 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Partners · Falling Walls Lab Spain</title>
-  <meta name="description" content="Invierte en el talento que rompe barreras: hazte partner de Falling Walls Lab Madrid.">
+  <title>Hazte partner · Falling Walls Lab Madrid</title>
+  <meta name="description" content="Apoya a jóvenes investigadores de toda España y colabora con la final de Falling Walls Lab Madrid 2027.">
+  <link rel="canonical" href="https://falling-walls-lab-madrid.vercel.app/partners.html">
+  <link rel="alternate" hreflang="es" href="https://falling-walls-lab-madrid.vercel.app/partners.html">
+  <link rel="alternate" hreflang="en" href="https://falling-walls-lab-madrid.vercel.app/en/partners.html">
+  <link rel="alternate" hreflang="x-default" href="https://falling-walls-lab-madrid.vercel.app/partners.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Falling Walls Lab Madrid">
+  <meta property="og:title" content="Hazte partner · Falling Walls Lab Madrid">
+  <meta property="og:description" content="Apoya a jóvenes investigadores de toda España y colabora con la final de Falling Walls Lab Madrid 2027.">
+  <meta property="og:url" content="https://falling-walls-lab-madrid.vercel.app/partners.html">
+  <meta property="og:image" content="https://falling-walls-lab-madrid.vercel.app/assets/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Falling Walls Lab Madrid. Final el 28 de mayo de 2027 en la Academia Joven de España">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#e30613">
-  <link rel="icon" href="assets/logos/fwlab-primary.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/barlow-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -14,13 +33,12 @@
   <div id="site-header"></div>
   <main id="main">
     <section class="spot" data-spot>
-      <img class="spot__base" src="assets/fotos/berlin-publico-manos.jpg" alt="" width="2000" height="1333">
-      <img class="spot__color" src="assets/fotos/berlin-publico-manos.jpg" alt="Público con las manos en alto durante la Global Finale de Falling Walls Lab en Berlín" width="2000" height="1333">
+      <img class="spot__base" src="assets/fotos/berlin-publico-manos.jpg" srcset="assets/fotos/web/berlin-publico-manos-640.webp 640w, assets/fotos/web/berlin-publico-manos-1200.webp 1200w, assets/fotos/web/berlin-publico-manos-2000.webp 2000w" sizes="(max-width: 760px) 130vw, 100vw" alt="" width="2000" height="1333">
+      <img class="spot__color" src="assets/fotos/berlin-publico-manos.jpg" srcset="assets/fotos/web/berlin-publico-manos-640.webp 640w, assets/fotos/web/berlin-publico-manos-1200.webp 1200w, assets/fotos/web/berlin-publico-manos-2000.webp 2000w" sizes="(max-width: 760px) 130vw, 100vw" alt="Público con las manos en alto durante la Global Finale de Falling Walls Lab en Berlín" width="2000" height="1333">
       <div class="hero-panel">
-        <span class="kicker">Hazte partner</span>
-        <h1>Invierte en el talento que rompe barreras</h1>
-        <p>Apoya a las personas y las ideas que darán forma a la ciencia del mañana, dentro de una red presente en 65 países.</p>
-        <div class="cta-row"><a class="btn btn--white" href="#contacto">Hablemos</a></div>
+        <h1>Hazte partner</h1>
+        <p>Apoya a jóvenes investigadores de toda España dentro de una red presente en 65 países.</p>
+        <div class="cta-row"><a class="btn btn--white" href="#arco">Elige tu pieza</a></div>
       </div>
       <small class="brickwall__credit">© Falling Walls Foundation</small>
     </section>
@@ -35,65 +53,152 @@
       </div>
     </section>
 
+    <section class="section" id="arco">
+      <div class="wrap">
+        <h2>Súmate como pieza del arco</h2>
+        <p class="intro">El Lab se sostiene entre todos. Pulsa una pieza para ver qué aporta y qué recibe.</p>
+        <div class="arco" data-tabs>
+          <div class="arco__figura" role="tablist" aria-label="Piezas del arco" data-arco>
+            <button class="arco__pieza arco__pieza--1" type="button" role="tab" id="universidades" aria-controls="pieza-universidades" aria-selected="false" tabindex="-1"><b>01</b><span>Universidades y facultades</span></button>
+            <button class="arco__pieza arco__pieza--2" type="button" role="tab" id="docentes" aria-controls="pieza-docentes" aria-selected="false" tabindex="-1"><b>02</b><span>Profesorado</span></button>
+            <button class="arco__pieza arco__pieza--3" type="button" role="tab" id="empresas" aria-controls="pieza-empresas" aria-selected="true"><b>03</b><span>Empresas y partners</span></button>
+            <button class="arco__pieza arco__pieza--4" type="button" role="tab" id="finalistas" aria-controls="pieza-finalistas" aria-selected="false" tabindex="-1"><b>04</b><span>Antiguos finalistas</span></button>
+          </div>
+          <div class="arco__fichas">
+            <div class="arco__ficha arco__ficha--1" id="pieza-universidades" role="tabpanel" aria-labelledby="universidades" hidden>
+              <h3>Universidades y facultades</h3>
+              <h4>Qué aporta</h4>
+              <p>Su especialidad, un espacio y su talento.</p>
+              <h4>Qué recibe</h4>
+              <p>Estudiantes que la representan y un lugar en el relato de Falling Walls.</p>
+              <a class="btn" href="#contacto" data-motivo="Sumar a mi universidad o facultad">Quiero sumarme</a>
+            </div>
+            <div class="arco__ficha arco__ficha--2" id="pieza-docentes" role="tabpanel" aria-labelledby="docentes" hidden>
+              <h3>Profesorado</h3>
+              <h4>Qué aporta</h4>
+              <p>Su voz. Da a conocer el Lab en el aula, detecta ideas y las acompaña.</p>
+              <h4>Qué recibe</h4>
+              <p>Participación en mesas y charlas, e invitación a la final.</p>
+              <a class="btn" href="#contacto" data-motivo="Participar como docente">Quiero sumarme</a>
+            </div>
+            <div class="arco__ficha arco__ficha--3" id="pieza-empresas" role="tabpanel" aria-labelledby="empresas">
+              <h3>Empresas y partners</h3>
+              <h4>Qué aporta</h4>
+              <p>Patrocinio y expertos para una mesa, un taller o la final.</p>
+              <h4>Qué recibe</h4>
+              <p>Presencia en los encuentros, en la final y en la web, y contacto con talento diverso.</p>
+              <a class="btn" href="#contacto" data-motivo="Ser partner">Quiero sumarme</a>
+            </div>
+            <div class="arco__ficha arco__ficha--4" id="pieza-finalistas" role="tabpanel" aria-labelledby="finalistas" hidden>
+              <h3>Antiguos finalistas</h3>
+              <h4>Qué aporta</h4>
+              <p>Su experiencia en charlas y talleres.</p>
+              <h4>Qué recibe</h4>
+              <p>Dossier, plantillas y la comunidad de Falling Walls.</p>
+              <a class="btn" href="#contacto" data-motivo="Colaborar como antiguo finalista">Quiero sumarme</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--grey">
       <div class="wrap">
-        <span class="kicker">Por qué ser partner</span>
-        <h2>Lo que ganas al romper muros con nosotros</h2>
-        <div class="brickwall" data-brickwall data-wall-img="assets/fotos/muro-1961.webp" data-wall-ratio="1.348" style="margin-top:28px">
-          <img class="brickwall__behind" src="assets/fotos/fw25-062.jpg" alt="Escenario de Falling Walls con el lema Which are the next walls to fall?" width="2000" height="1333">
-          <div class="brickwall__grid" aria-hidden="true"></div>
-          <span class="brickwall__hint" aria-hidden="true">Pasa el cursor para romper el muro</span>
-          <button class="brickwall__redo" type="button">↺ Levantar el muro otra vez</button>
-          <div class="brickwall__msg"><h2>Detrás de cada muro hay una idea</h2><p>Ayúdanos a que las de la próxima generación lleguen a Berlín.</p></div>
+        <h2>Por qué buscamos colaboradores</h2>
+        <p class="intro">En 2027 llega la sexta edición y queremos un Lab activo todo el año, dentro y fuera de las universidades.</p>
+        <div class="motivos">
+          <div><div class="ladrillos reveal" aria-hidden="true"><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Llegar más lejos</h3><p><strong>9 de los 15 finalistas</strong> de 2026 venían de la Comunidad de Madrid. Queremos más universidades y territorios.</p></div>
+          <div><div class="ladrillos reveal" aria-hidden="true"><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>Sumar disciplinas</h3><p><strong>8 de las 15 ideas</strong> eran de salud y biomedicina. Faltan más voces de otras áreas.</p></div>
+          <div><div class="ladrillos ladrillos--12 reveal" aria-hidden="true"><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i><i class="es"></i></div><h3>Estar todo el año</h3><p>Pasar de una final a <strong>un curso entero</strong> de encuentros exige espacios, difusión y apoyo.</p></div>
         </div>
-        <div class="benefits" style="margin-top:14px">
+        <div class="descargas">
+          <a class="barra barra--pdf" href="assets/docs/FWL_Madrid_Resumen_2027.pdf" download><span class="barra__txt">Descargar el resumen del Lab</span><span class="barra__nota">PDF, 1,5 MB</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Por qué ser partner</h2>
+        <div class="benefits" style="margin-top:28px">
           <article class="benefit slide-in" tabindex="0">
-            <span class="benefit__n" aria-hidden="true">01</span>
-            <h3>Talento antes que nadie</h3>
-            <p>Conoce de primera mano a las investigadoras e investigadores con más proyección de España, de todas las disciplinas.</p>
-            <span class="benefit__arrow">Acceso directo a 15 finalistas →</span>
+            <h3>Contacto con jóvenes investigadores</h3>
+            <p>Conoce en persona a los 15 finalistas, que vienen de toda España y de todas las disciplinas.</p>
           </article>
           <article class="benefit slide-in" tabindex="0" style="transition-delay:.12s">
-            <span class="benefit__n" aria-hidden="true">02</span>
-            <h3>Visibilidad global</h3>
-            <p>Tu marca en la final de Madrid, en la retransmisión en directo y en una red internacional que culmina en Berlín.</p>
-            <span class="benefit__arrow">De Madrid al Science Summit →</span>
+            <h3>Visibilidad</h3>
+            <p>Tu marca en la final de Madrid, en la retransmisión en directo y en la red internacional de Falling Walls.</p>
           </article>
           <article class="benefit slide-in" tabindex="0" style="transition-delay:.24s">
-            <span class="benefit__n" aria-hidden="true">03</span>
-            <h3>Impacto con propósito</h3>
-            <p>Asocia tu organización a la ciencia abierta, la cooperación hispano-alemana y el espíritu de 1989.</p>
-            <span class="benefit__arrow">Ciencia que derriba muros →</span>
+            <h3>Apoyo a la ciencia</h3>
+            <p>Vincula tu organización a la ciencia abierta y a la cooperación entre España y Alemania.</p>
           </article>
           <article class="benefit slide-in" tabindex="0" style="transition-delay:.36s">
-            <span class="benefit__n" aria-hidden="true">04</span>
-            <h3>Participación activa</h3>
+            <h3>Participación</h3>
             <p>Forma parte del jurado, ofrece mentorías o formación, o crea un premio propio con tu nombre.</p>
-            <span class="benefit__arrow">Tu sello en cada edición →</span>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section section--grey" id="walls-that-speak">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2>Walls That Speak</h2>
+            <p class="intro">Una iniciativa para llevar Falling Walls a las facultades de la mano del profesorado.</p>
+            <p>La East Side Gallery convirtió el muro de Berlín en un lugar donde hablar. Queremos que cada aula hable de los muros que quedan por romper en su disciplina, ya sean científicos, sociales, tecnológicos, culturales o educativos.</p>
+            <p>No hace falta organizar un gran evento. Basta con una presentación breve, un debate con tus estudiantes o la visita de un antiguo finalista.</p>
+            <p style="margin-top:24px"><a class="btn" href="#contacto" data-motivo="Pedir una sesión de Walls That Speak">Pedir una sesión</a></p>
+          </div>
+          <div class="muro" data-muro>
+            <div class="muro__pared" role="group" aria-label="Preguntas de Walls That Speak">
+              <button class="muro__pieza muro__pieza--1" type="button"><small>MedTech</small><span>¿Puede un gemelo digital anticipar un infarto?</span></button>
+              <button class="muro__pieza muro__pieza--2" type="button"><small>Sostenibilidad</small><span>¿Cómo extraer litio sin agotar los acuíferos?</span></button>
+              <button class="muro__pieza muro__pieza--3" type="button"><small>IA</small><span>¿Quién audita a un algoritmo que decide?</span></button>
+              <p class="muro__pieza muro__pieza--4"><small>Tu facultad</small><span data-pregunta>¿Qué muro queda por romper?</span></p>
+            </div>
+            <div class="muro__form">
+              <label for="m-pregunta">¿Qué pregunta pondría tu facultad en el muro?</label>
+              <div><input id="m-pregunta" maxlength="90" placeholder="Escríbela y mira cómo queda" autocomplete="off"><a class="btn" href="#contacto" data-motivo="Pedir una sesión de Walls That Speak" data-lleva-pregunta>Proponerla</a></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESCARGAS. Guardar cada PDF en assets/docs/, copiar la línea <a> por cada archivo
+             y quitar las marcas de comentario. Mientras no haya archivos, no se muestra nada.
+        <div class="descargas">
+          <a class="barra barra--pdf" href="assets/docs/NOMBRE.pdf" download><span class="barra__txt">Descargar el dossier para docentes</span><span class="barra__nota">PDF, 2 MB</span></a>
+        </div>
+        -->
       </div>
     </section>
 
     <section class="section" id="contacto">
       <div class="wrap split" style="align-items:start">
         <div>
-          <span class="kicker">Contacto</span>
-          <h2>Impulsa el próximo avance</h2>
+          <h2>Contacto</h2>
           <p class="intro">Cuéntanos cómo te gustaría colaborar y te enviaremos el dossier de partners de la edición 2027.</p>
-          <p class="small">También en <a href="mailto:fallingwallsspain@gmail.com">fallingwallsspain@gmail.com</a></p>
+          <p>Si das clase y quieres llevar Walls That Speak a tu facultad, elígelo en el formulario y cuéntanos qué te gustaría hacer.</p>
+          <p class="small">También en <span data-mail>fallingwallsspain [arroba] gmail.com</span></p>
         </div>
-        <form class="form" data-mailto data-subject="Colaboración con Falling Walls Lab Madrid 2027">
+        <form class="form" data-form="partners" data-subject="Colaboración con Falling Walls Lab Madrid 2027" novalidate>
+          <div class="form-trampa" aria-hidden="true"><label>No rellenes este campo<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+          <div><label for="p-motivo">¿Qué te interesa?</label><select id="p-motivo" name="Motivo"><option value="Ser partner">Ser partner</option><option value="Sumar a mi universidad o facultad">Sumar a mi universidad o facultad</option><option value="Participar como docente">Participar como docente</option><option value="Colaborar como antiguo finalista">Colaborar como antiguo finalista</option><option value="Pedir una sesión de Walls That Speak">Pedir una sesión de Walls That Speak</option></select></div>
           <div class="row">
-            <div><label for="p-nombre">Nombre</label><input id="p-nombre" name="Nombre" required autocomplete="name"></div>
-            <div><label for="p-org">Organización</label><input id="p-org" name="Organización" required autocomplete="organization"></div>
+            <div><label for="p-nombre">Nombre</label><input id="p-nombre" name="Nombre" required maxlength="100" autocomplete="name"></div>
+            <div><label for="p-org">Organización o facultad</label><input id="p-org" name="Organización" required maxlength="150" autocomplete="organization"></div>
           </div>
-          <div><label for="p-email">Correo</label><input id="p-email" name="Correo" type="email" required autocomplete="email"></div>
-          <div><label for="p-msg">Mensaje</label><textarea id="p-msg" name="Mensaje" rows="4"></textarea></div>
-          <label class="check"><input type="checkbox" name="privacidad" required> He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</label>
-          <p class="form-legal">Responsable: Falling Walls Lab Spain. Finalidad: responder a tu solicitud de colaboración. No se cederán tus datos a terceros. Puedes ejercer tus derechos en fallingwallsspain@gmail.com.</p>
+          <div><label for="p-email">Correo</label><input id="p-email" name="Correo" type="email" required maxlength="150" inputmode="email" autocomplete="email"></div>
+          <div><label for="p-msg">Mensaje</label><textarea id="p-msg" name="Mensaje" rows="4" maxlength="1500"></textarea></div>
+          <label class="check"><input type="checkbox" name="privacidad" required> <span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</span></label>
+          <p class="form-legal">Usaremos tus datos solo para responder a tu mensaje y no los cederemos a terceros. Puedes ejercer tus derechos escribiendo a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
           <div><button class="btn" type="submit">Enviar</button></div>
-          <p class="form-msg" role="status">Se ha abierto tu correo con los datos. ¡Gracias!</p>
+          <div role="status">
+            <p class="form-msg" data-msg="ok">Mensaje enviado. Te responderemos a tu correo.</p>
+            <p class="form-msg" data-msg="error">No se ha podido enviar. Inténtalo de nuevo o escríbenos a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
+            <p class="form-msg" data-msg="correo">Hemos abierto tu programa de correo con los datos. <strong>Falta que pulses Enviar allí.</strong> Si no se ha abierto, escríbenos a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
+          </div>
         </form>
       </div>
     </section>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="/">
+  <meta charset="utf-8">
+  <script>if (document.documentElement.lang === "es" && location.pathname.indexOf("/en/") === 0) location.replace("/en/404.html");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Falling Walls Lab Madrid</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#e30613">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/barlow-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="brickwall brickwall--hero brickwall--404" data-brickwall="click" data-wall-img="assets/fotos/web/muro-1989-multitud-2000.webp" data-wall-ratio="1.6026">
+      <img class="brickwall__behind" src="assets/fotos/fw25-062.jpg" srcset="assets/fotos/web/fw25-062-640.webp 640w, assets/fotos/web/fw25-062-1200.webp 1200w, assets/fotos/web/fw25-062-2000.webp 2000w" sizes="(max-width: 760px) 130vw, 100vw" alt="Falling Walls stage with the motto Which are the next walls to fall?" width="2000" height="1333">
+      <div class="brickwall__grid" aria-hidden="true"></div>
+      <div class="hero-panel">
+        <span class="hero__status">Error 404</span>
+        <h1 class="hero__title">There is a wall here</h1>
+        <p>This page does not exist or has moved.</p>
+        <div class="cta-row"><a class="btn btn--white" href="en/index.html">Go to the home page</a></div>
+      </div>
+      <button class="brickwall__hint" type="button">Click to break the wall</button>
+      <button class="brickwall__redo" type="button">↺ Rebuild the wall</button>
+      <div class="brickwall__msg"><h2>Wall broken</h2><p>You can carry on to the <a href="en/index.html">home page</a>, <a href="en/ediciones.html">past editions</a> or <a href="en/inscripciones.html">applications</a>.</p></div>
+      <small class="brickwall__credit">Berlin, November 1989</small>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/en.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 window.FW_LABS = [
   { nombre: "Madrid, Spain", pais: "España", region: "Europa", lat: 40.42, lon: -3.70, es: true,
     host: "MNCN-CSIC · SEBBM · Embajada de Alemania · DAAD · AJdE · Compluemprende",
-    url: "https://falling-walls.com/falling-walls-lab-madrid-spain", email: "fallingwallsspain@gmail.com" },
+    url: "https://falling-walls.com/falling-walls-lab-madrid-spain", email: ["fallingwallsspain", "gmail.com"].join("@") },
   { nombre: "Barcelona", pais: "España", region: "Europa", lat: 41.39, lon: 2.17, es: true },
   { nombre: "Western Switzerland", pais: "Suiza", region: "Europa", lat: 46.52, lon: 6.63 },
   { nombre: "Zurich", pais: "Suiza", region: "Europa", lat: 47.38, lon: 8.54 },
