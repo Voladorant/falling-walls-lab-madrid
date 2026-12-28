@@ -36,6 +36,7 @@ window.FW_EN = {
   "Cerrar": "Close",
   "Anterior": "Previous",
   "Siguiente": "Next",
+  "Foto": "Photo",
 
   // Formularios
   "Marca la casilla para poder continuar.": "Please tick the box to continue.",
