@@ -480,6 +480,7 @@ section.brickwall--hero .hero-panel > *, section.spot .hero-panel > * { max-widt
 .form-legal { font-family: var(--sub); font-size: .92rem; color: var(--g50); line-height: 1.4; }
 .form-msg { padding: 14px 16px; background: var(--red-15); border-left: 6px solid var(--red); display: none; }
 .form-msg.is-visible { display: block; }
+.form button[disabled] { opacity: .6; cursor: progress; }
 .form-error { margin: 6px 0 0; font: 600 1rem/1.35 var(--sub); color: var(--red-dark); }
 .form [aria-invalid="true"] { border-color: var(--red); }
 .form-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

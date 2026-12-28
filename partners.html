@@ -88,7 +88,7 @@
           <p class="intro">Cuéntanos cómo te gustaría colaborar y te enviaremos el dossier de partners de la edición 2027.</p>
           <p class="small">También en <span data-mail>fallingwallsspain [arroba] gmail.com</span></p>
         </div>
-        <form class="form" data-mailto data-subject="Colaboración con Falling Walls Lab Madrid 2027" novalidate>
+        <form class="form" data-form="partners" data-subject="Colaboración con Falling Walls Lab Madrid 2027" novalidate>
           <div class="form-trampa" aria-hidden="true"><label>No rellenes este campo<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
           <div class="row">
             <div><label for="p-nombre">Nombre</label><input id="p-nombre" name="Nombre" required maxlength="100" autocomplete="name"></div>
@@ -99,7 +99,11 @@
           <label class="check"><input type="checkbox" name="privacidad" required> <span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</span></label>
           <p class="form-legal">Usaremos tus datos solo para responder a tu propuesta de colaboración y no los cederemos a terceros. Puedes ejercer tus derechos escribiendo a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
           <div><button class="btn" type="submit">Enviar</button></div>
-          <p class="form-msg" role="status">Hemos abierto tu programa de correo con los datos. <strong>Falta que pulses Enviar allí.</strong> Si no se ha abierto, escríbenos a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
+          <div role="status">
+            <p class="form-msg" data-msg="ok">Mensaje enviado. Te responderemos a tu correo.</p>
+            <p class="form-msg" data-msg="error">No se ha podido enviar. Inténtalo de nuevo o escríbenos a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
+            <p class="form-msg" data-msg="correo">Hemos abierto tu programa de correo con los datos. <strong>Falta que pulses Enviar allí.</strong> Si no se ha abierto, escríbenos a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
+          </div>
         </form>
       </div>
     </section>

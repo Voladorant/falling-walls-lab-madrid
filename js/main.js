@@ -472,7 +472,7 @@
     animated.forEach(function (el) { io.observe(el); });
   } else animated.forEach(function (el) { el.classList.add("is-in"); });
 
-  /* ---------- Formularios (abren el correo) ----------
+  /* ---------- Formularios (se envían con api/enviar.mjs) ----------
      Validación con avisos en español y trampa para robots: el campo oculto «web»
      tiene que llegar vacío y nadie rellena un formulario en menos de 3 segundos. */
   var CORREO_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -493,7 +493,14 @@
     if (texto) { el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", id); }
     else { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); }
   }
-  document.querySelectorAll("form[data-mailto]").forEach(function (form) {
+  function mensaje(form, cual) {
+    form.querySelectorAll("[data-msg]").forEach(function (m) { m.classList.toggle("is-visible", m.getAttribute("data-msg") === cual); });
+  }
+  function abrirCorreo(form, campos) {
+    var lineas = campos.filter(function (el) { return el.type !== "checkbox" && el.value.trim(); }).map(function (el) { return el.name + ": " + el.value.trim(); });
+    location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(form.getAttribute("data-subject")) + "&body=" + encodeURIComponent(lineas.join("\n"));
+  }
+  document.querySelectorAll("form[data-form]").forEach(function (form) {
     var inicio = Date.now(), campos = Array.prototype.filter.call(form.elements, function (el) { return /INPUT|TEXTAREA|SELECT/.test(el.tagName) && el.name !== "web"; });
     campos.forEach(function (el) {
       el.addEventListener(el.type === "checkbox" ? "change" : "blur", function () { if (el.type === "checkbox" || el.value) marcar(el, fallo(el)); });
@@ -504,9 +511,18 @@
       if (form.elements.web.value || Date.now() - inicio < 3000) return;
       var malos = campos.filter(function (el) { var t = fallo(el); marcar(el, t); return t; });
       if (malos.length) { malos[0].focus(); return; }
-      var lines = campos.filter(function (el) { return el.type !== "checkbox" && el.value.trim(); }).map(function (el) { return el.name + ": " + el.value.trim(); });
-      location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(form.getAttribute("data-subject") || "Falling Walls Lab Madrid") + "&body=" + encodeURIComponent(lines.join("\n"));
-      var m = form.querySelector(".form-msg"); if (m) m.classList.add("is-visible");
+      var boton = form.querySelector("button[type=submit]"), datos = { formulario: form.getAttribute("data-form"), web: form.elements.web.value };
+      campos.forEach(function (el) { datos[el.name] = el.type === "checkbox" ? el.checked : el.value.trim(); });
+      mensaje(form, "");
+      boton.disabled = true;
+      fetch("/api/enviar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
+        .then(function (r) { return r.ok ? "ok" : r.status === 503 || r.status === 404 ? "correo" : "error"; }, function () { return "error"; })
+        .then(function (que) {
+          boton.disabled = false;
+          if (que === "correo") abrirCorreo(form, campos); // el envío directo aún no está configurado
+          if (que === "ok") form.reset();
+          mensaje(form, que);
+        });
     });
   });
 
