@@ -3,10 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inscripciones · Falling Walls Lab Spain</title>
-  <meta name="description" content="Las inscripciones están cerradas. Apúntate para recibir el aviso de la convocatoria 2027.">
+  <title>Inscripciones 2027 · Falling Walls Lab Madrid</title>
+  <meta name="description" content="La convocatoria está cerrada. Consulta el calendario de Falling Walls Lab Madrid 2027 y pide que te avisemos cuando se abra.">
+  <link rel="canonical" href="https://falling-walls-lab-madrid.vercel.app/inscripciones.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Falling Walls Lab Madrid">
+  <meta property="og:title" content="Inscripciones 2027 · Falling Walls Lab Madrid">
+  <meta property="og:description" content="La convocatoria está cerrada. Consulta el calendario de Falling Walls Lab Madrid 2027 y pide que te avisemos cuando se abra.">
+  <meta property="og:url" content="https://falling-walls-lab-madrid.vercel.app/inscripciones.html">
+  <meta property="og:image" content="https://falling-walls-lab-madrid.vercel.app/assets/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Falling Walls Lab Madrid. Final el 28 de mayo de 2027 en la Academia Joven de España">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#e30613">
-  <link rel="icon" href="assets/logos/fwlab-primary.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/barlow-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -14,13 +30,13 @@
   <div id="site-header"></div>
   <main id="main">
     <section class="spot" data-spot>
-      <img class="spot__base" src="assets/fotos/fw25-062.jpg" alt="" width="2000" height="1333">
-      <img class="spot__color" src="assets/fotos/fw25-062.jpg" alt="Escenario de Falling Walls con el lema Which are the next walls to fall?" width="2000" height="1333">
+      <img class="spot__base" src="assets/fotos/fw25-062.jpg" srcset="assets/fotos/web/fw25-062-640.webp 640w, assets/fotos/web/fw25-062-1200.webp 1200w, assets/fotos/web/fw25-062-2000.webp 2000w" sizes="(max-width: 760px) 200vw, 100vw" alt="" width="2000" height="1333">
+      <img class="spot__color" src="assets/fotos/fw25-062.jpg" srcset="assets/fotos/web/fw25-062-640.webp 640w, assets/fotos/web/fw25-062-1200.webp 1200w, assets/fotos/web/fw25-062-2000.webp 2000w" sizes="(max-width: 760px) 200vw, 100vw" alt="Escenario de Falling Walls con el lema Which are the next walls to fall?" width="2000" height="1333">
       <div class="hero-panel">
         <span class="kicker">Inscripciones cerradas</span>
         <h1>Inscripciones 2027</h1>
         <p>La temporada 2026 ha terminado. La convocatoria de Falling Walls Lab Madrid 2027 abrirá en febrero y la final será el 28 de mayo en la Academia Joven de España, en Madrid.</p>
-        <div class="countdown" data-countdown="2027-02-01T00:00:00+01:00" aria-live="polite">
+        <div class="countdown" data-countdown="2027-02-01T00:00:00+01:00" aria-live="off">
           <div><b data-u="d">–</b><span>días</span></div>
           <div><b data-u="h">–</b><span>horas</span></div>
           <div><b data-u="m">–</b><span>minutos</span></div>
@@ -55,16 +71,17 @@
           <h2>Avísame</h2>
           <p class="intro">Te escribiremos el día que se abra la convocatoria. Mientras tanto puedes ir pensando tu título, que empieza por <strong>Breaking the Wall of…</strong></p>
         </div>
-        <form class="form" data-mailto data-subject="Aviso convocatoria Falling Walls Lab Madrid 2027">
+        <form class="form" data-mailto data-subject="Aviso convocatoria Falling Walls Lab Madrid 2027" novalidate>
+          <div class="form-trampa" aria-hidden="true"><label>No rellenes este campo<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
           <div class="row">
-            <div><label for="i-nombre">Nombre</label><input id="i-nombre" name="Nombre" required autocomplete="name"></div>
-            <div><label for="i-email">Correo</label><input id="i-email" name="Correo" type="email" required autocomplete="email"></div>
+            <div><label for="i-nombre">Nombre</label><input id="i-nombre" name="Nombre" required maxlength="100" autocomplete="name"></div>
+            <div><label for="i-email">Correo</label><input id="i-email" name="Correo" type="email" required maxlength="150" inputmode="email" autocomplete="email"></div>
           </div>
-          <div><label for="i-area">Área de investigación</label><input id="i-area" name="Área" placeholder="Biomedicina, ingeniería, arte…"></div>
-          <label class="check"><input type="checkbox" name="privacidad" required> He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</label>
-          <p class="form-legal">Responsable: Falling Walls Lab Spain. Finalidad: avisarte de la apertura de la convocatoria. Base: tu consentimiento. No se cederán tus datos a terceros. Puedes darte de baja y ejercer tus derechos en fallingwallsspain@gmail.com.</p>
+          <div><label for="i-area">Área de investigación</label><input id="i-area" name="Área" maxlength="150" placeholder="Biomedicina, ingeniería, arte…"></div>
+          <label class="check"><input type="checkbox" name="privacidad" required> <span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</span></label>
+          <p class="form-legal">Usaremos tus datos solo para avisarte de la apertura de la convocatoria, con tu consentimiento, y no los cederemos a terceros. Puedes darte de baja y ejercer tus derechos escribiendo a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
           <div><button class="btn" type="submit">Avisadme</button></div>
-          <p class="form-msg" role="status">Se ha abierto tu correo con los datos. ¡Gracias!</p>
+          <p class="form-msg" role="status">Hemos abierto tu programa de correo con los datos. <strong>Falta que pulses Enviar allí.</strong> Si no se ha abierto, escríbenos a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
         </form>
       </div>
     </section>

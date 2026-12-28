@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://falling-walls-lab-madrid.vercel.app/sitemap.xml

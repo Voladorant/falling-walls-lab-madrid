@@ -3,10 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Partners · Falling Walls Lab Spain</title>
-  <meta name="description" content="Hazte partner de Falling Walls Lab Madrid y apoya a jóvenes investigadores de toda España.">
+  <title>Hazte partner · Falling Walls Lab Madrid</title>
+  <meta name="description" content="Apoya a jóvenes investigadores de toda España y colabora con la final de Falling Walls Lab Madrid 2027.">
+  <link rel="canonical" href="https://falling-walls-lab-madrid.vercel.app/partners.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Falling Walls Lab Madrid">
+  <meta property="og:title" content="Hazte partner · Falling Walls Lab Madrid">
+  <meta property="og:description" content="Apoya a jóvenes investigadores de toda España y colabora con la final de Falling Walls Lab Madrid 2027.">
+  <meta property="og:url" content="https://falling-walls-lab-madrid.vercel.app/partners.html">
+  <meta property="og:image" content="https://falling-walls-lab-madrid.vercel.app/assets/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Falling Walls Lab Madrid. Final el 28 de mayo de 2027 en la Academia Joven de España">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#e30613">
-  <link rel="icon" href="assets/logos/fwlab-primary.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/barlow-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -14,8 +30,8 @@
   <div id="site-header"></div>
   <main id="main">
     <section class="spot" data-spot>
-      <img class="spot__base" src="assets/fotos/berlin-publico-manos.jpg" alt="" width="2000" height="1333">
-      <img class="spot__color" src="assets/fotos/berlin-publico-manos.jpg" alt="Público con las manos en alto durante la Global Finale de Falling Walls Lab en Berlín" width="2000" height="1333">
+      <img class="spot__base" src="assets/fotos/berlin-publico-manos.jpg" srcset="assets/fotos/web/berlin-publico-manos-640.webp 640w, assets/fotos/web/berlin-publico-manos-1200.webp 1200w, assets/fotos/web/berlin-publico-manos-2000.webp 2000w" sizes="(max-width: 760px) 200vw, 100vw" alt="" width="2000" height="1333">
+      <img class="spot__color" src="assets/fotos/berlin-publico-manos.jpg" srcset="assets/fotos/web/berlin-publico-manos-640.webp 640w, assets/fotos/web/berlin-publico-manos-1200.webp 1200w, assets/fotos/web/berlin-publico-manos-2000.webp 2000w" sizes="(max-width: 760px) 200vw, 100vw" alt="Público con las manos en alto durante la Global Finale de Falling Walls Lab en Berlín" width="2000" height="1333">
       <div class="hero-panel">
         <h1>Hazte partner</h1>
         <p>Apoya a jóvenes investigadores de toda España dentro de una red presente en 65 países.</p>
@@ -38,7 +54,7 @@
       <div class="wrap">
         <h2>Por qué ser partner</h2>
         <div class="brickwall" data-brickwall data-wall-img="assets/fotos/muro-1961.webp" data-wall-ratio="1.348" style="margin-top:28px">
-          <img class="brickwall__behind" src="assets/fotos/fw25-062.jpg" alt="Escenario de Falling Walls con el lema Which are the next walls to fall?" width="2000" height="1333">
+          <img class="brickwall__behind" src="assets/fotos/fw25-062.jpg" srcset="assets/fotos/web/fw25-062-640.webp 640w, assets/fotos/web/fw25-062-1200.webp 1200w, assets/fotos/web/fw25-062-2000.webp 2000w" sizes="(max-width: 760px) 200vw, 100vw" alt="Escenario de Falling Walls con el lema Which are the next walls to fall?" width="2000" height="1333">
           <div class="brickwall__grid" aria-hidden="true"></div>
           <span class="brickwall__hint" aria-hidden="true">Pasa el cursor para romper el muro</span>
           <button class="brickwall__redo" type="button">↺ Levantar el muro otra vez</button>
@@ -70,19 +86,20 @@
         <div>
           <h2>Contacto</h2>
           <p class="intro">Cuéntanos cómo te gustaría colaborar y te enviaremos el dossier de partners de la edición 2027.</p>
-          <p class="small">También en <a href="mailto:fallingwallsspain@gmail.com">fallingwallsspain@gmail.com</a></p>
+          <p class="small">También en <span data-mail>fallingwallsspain [arroba] gmail.com</span></p>
         </div>
-        <form class="form" data-mailto data-subject="Colaboración con Falling Walls Lab Madrid 2027">
+        <form class="form" data-mailto data-subject="Colaboración con Falling Walls Lab Madrid 2027" novalidate>
+          <div class="form-trampa" aria-hidden="true"><label>No rellenes este campo<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
           <div class="row">
-            <div><label for="p-nombre">Nombre</label><input id="p-nombre" name="Nombre" required autocomplete="name"></div>
-            <div><label for="p-org">Organización</label><input id="p-org" name="Organización" required autocomplete="organization"></div>
+            <div><label for="p-nombre">Nombre</label><input id="p-nombre" name="Nombre" required maxlength="100" autocomplete="name"></div>
+            <div><label for="p-org">Organización</label><input id="p-org" name="Organización" required maxlength="150" autocomplete="organization"></div>
           </div>
-          <div><label for="p-email">Correo</label><input id="p-email" name="Correo" type="email" required autocomplete="email"></div>
-          <div><label for="p-msg">Mensaje</label><textarea id="p-msg" name="Mensaje" rows="4"></textarea></div>
-          <label class="check"><input type="checkbox" name="privacidad" required> He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</label>
-          <p class="form-legal">Responsable: Falling Walls Lab Spain. Finalidad: responder a tu solicitud de colaboración. No se cederán tus datos a terceros. Puedes ejercer tus derechos en fallingwallsspain@gmail.com.</p>
+          <div><label for="p-email">Correo</label><input id="p-email" name="Correo" type="email" required maxlength="150" inputmode="email" autocomplete="email"></div>
+          <div><label for="p-msg">Mensaje</label><textarea id="p-msg" name="Mensaje" rows="4" maxlength="1500"></textarea></div>
+          <label class="check"><input type="checkbox" name="privacidad" required> <span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</span></label>
+          <p class="form-legal">Usaremos tus datos solo para responder a tu propuesta de colaboración y no los cederemos a terceros. Puedes ejercer tus derechos escribiendo a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
           <div><button class="btn" type="submit">Enviar</button></div>
-          <p class="form-msg" role="status">Se ha abierto tu correo con los datos. ¡Gracias!</p>
+          <p class="form-msg" role="status">Hemos abierto tu programa de correo con los datos. <strong>Falta que pulses Enviar allí.</strong> Si no se ha abierto, escríbenos a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
         </form>
       </div>
     </section>

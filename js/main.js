@@ -7,8 +7,9 @@
   "use strict";
 
   var CONFIG = {
-    email: "fallingwallsspain@gmail.com",
-    emailMuseo: "culturacientifica@mncn.csic.es",
+    // Partidos en dos para que los robots de spam no los lean en el código
+    email: ["fallingwallsspain", "gmail.com"].join("@"),
+    emailMuseo: ["culturacientifica", "mncn.csic.es"].join("@"),
     instagram: "https://www.instagram.com/falling_walls_lab_spain/",
     linkedin: "https://www.linkedin.com/company/falling-walls-lab-madrid-spain/",
     youtube: "https://www.youtube.com/@FallingWallsFoundation",
@@ -44,6 +45,10 @@
     mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm10 8.2L3.6 6H3v.4l9 6.6 9-6.6V6h-.6L12 12.2z"/></svg>'
   };
 
+  /* Versiones ligeras de una foto de assets/fotos (las crea herramientas/optimizar_fotos.py) */
+  function fotoWeb(src, w) { return src.replace(/^assets\/fotos\/([\w-]+)\.\w+$/, "assets/fotos/web/$1-" + w + ".webp"); }
+  function fotoSet(src) { return [640, 1200, 2000].map(function (w) { return fotoWeb(src, w) + " " + w + "w"; }).join(", "); }
+
   /* ---------- Cabecera ---------- */
   var header =
     '<a class="skip" href="#main">Saltar al contenido</a>' +
@@ -61,7 +66,7 @@
     '<section class="partners-band" aria-label="Organizan y apoyan"><div class="wrap"><p class="partners-band__title">Organizan y apoyan</p></div>' +
     '<div class="marquee">' + logoList + logoList.replace(/<img /g, '<img aria-hidden="true" ').replace(/alt="[^"]*"/g, 'alt=""') + "</div></section>";
 
-  var wallFade = '<div class="wall-fade" aria-hidden="true"><img src="assets/fotos/muro-1989-multitud.jpg" alt="" width="2000" height="1248" loading="lazy"></div>';
+  var wallFade = '<div class="wall-fade" aria-hidden="true"><img src="assets/fotos/muro-1989-multitud.jpg" srcset="' + fotoSet("assets/fotos/muro-1989-multitud.jpg") + '" sizes="(max-width: 760px) 160vw, 100vw" alt="" width="2000" height="1248" loading="lazy"></div>';
   var footer = band + wallFade +
     '<footer class="site-footer"><div class="wrap"><div class="footer-grid">' +
       "<div>" +
@@ -83,11 +88,16 @@
       "</ul></div>" +
     "</div>" +
     '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + " Falling Walls Lab Spain · Madrid</span>" +
-    '<span>Foto inferior, Berlín, noviembre de 1989</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <button type="button" data-consent-open>Configurar cookies</button></span></div>' +
+    '<span>Foto inferior, Berlín, noviembre de 1989</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <button type="button" data-consent-open>Configurar cookies</button></span></div>' +
     "</div></footer>";
 
   var h = document.getElementById("site-header"); if (h) h.outerHTML = header;
   var f = document.getElementById("site-footer"); if (f) f.outerHTML = footer;
+
+  /* ---------- Correo de contacto en los textos ---------- */
+  document.querySelectorAll("[data-mail]").forEach(function (el) {
+    el.innerHTML = '<a href="mailto:' + CONFIG.email + '">' + CONFIG.email + "</a>";
+  });
 
   /* ---------- Menú móvil ---------- */
   var toggle = document.querySelector(".nav-toggle"), nav = document.getElementById("nav");
@@ -185,7 +195,7 @@
     function open(i) {
       idx = (i + zoomables.length) % zoomables.length;
       var img = zoomables[idx];
-      lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lbCap.textContent = caption(img);
+      lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = caption(img);
       if (!lb.open) { if (lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); }
     }
     zoomables.forEach(function (img, i) {
@@ -247,7 +257,7 @@
       btns.forEach(function (b, k) { b.setAttribute("aria-selected", String(k === idx)); b.classList.toggle("is-past", k <= idx); b.tabIndex = k === idx ? 0 : -1; });
       var b = btns[idx]; fill.style.width = (b.offsetLeft + b.offsetWidth / 2) + "px";
       panel.innerHTML = '<div class="ttl__anim"><div class="ttl__year">' + esc(d.year) + "</div><h3>" + esc(d.title) + "</h3><p>" + esc(d.text) + "</p></div>" +
-        '<div class="ttl__anim"><div class="ttl__media">' + (d.img ? '<img src="' + esc(d.img) + '" alt="' + esc(d.alt || d.title) + '" loading="lazy">' : "<span>" + esc(d.year) + "</span>") + "</div>" +
+        '<div class="ttl__anim"><div class="ttl__media">' + (d.img ? '<img src="' + esc(fotoWeb(d.img, 1200)) + '" alt="' + esc(d.alt || d.title) + '" loading="lazy">' : "<span>" + esc(d.year) + "</span>") + "</div>" +
         (d.credit ? '<small class="ttl__credit">' + esc(d.credit) + "</small>" : "") + "</div>";
       if (user) { clearInterval(timer); timer = null; }
     }
@@ -500,11 +510,39 @@
     animated.forEach(function (el) { io.observe(el); });
   } else animated.forEach(function (el) { el.classList.add("is-in"); });
 
-  /* ---------- Formularios (abren el correo) ---------- */
+  /* ---------- Formularios (abren el correo) ----------
+     Validación con avisos en español y trampa para robots: el campo oculto «web»
+     tiene que llegar vacío y nadie rellena un formulario en menos de 3 segundos. */
+  var CORREO_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function fallo(el) {
+    var v = el.value.trim();
+    if (el.type === "checkbox") return el.required && !el.checked ? "Marca la casilla para poder continuar." : "";
+    if (el.required && !v) return el.type === "email" ? "Escribe tu correo." : "Rellena este campo.";
+    if (el.type === "email" && v && !CORREO_OK.test(v)) return "Revisa el correo. Debe ser como nombre@dominio.es.";
+    return "";
+  }
+  function marcar(el, texto) {
+    var id = "err-" + (el.id || el.name), p = document.getElementById(id);
+    if (!p && texto) {
+      p = document.createElement("p"); p.id = id; p.className = "form-error";
+      (el.closest(".check") || el).insertAdjacentElement("afterend", p);
+    }
+    if (p) { p.textContent = texto; p.hidden = !texto; }
+    if (texto) { el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", id); }
+    else { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); }
+  }
   document.querySelectorAll("form[data-mailto]").forEach(function (form) {
+    var inicio = Date.now(), campos = Array.prototype.filter.call(form.elements, function (el) { return /INPUT|TEXTAREA|SELECT/.test(el.tagName) && el.name !== "web"; });
+    campos.forEach(function (el) {
+      el.addEventListener(el.type === "checkbox" ? "change" : "blur", function () { if (el.type === "checkbox" || el.value) marcar(el, fallo(el)); });
+      el.addEventListener("input", function () { if (el.hasAttribute("aria-invalid")) marcar(el, fallo(el)); });
+    });
     form.addEventListener("submit", function (e) {
-      e.preventDefault(); if (!form.reportValidity()) return;
-      var lines = []; new FormData(form).forEach(function (v, k) { if (k !== "privacidad") lines.push(k + ": " + v); });
+      e.preventDefault();
+      if (form.elements.web.value || Date.now() - inicio < 3000) return;
+      var malos = campos.filter(function (el) { var t = fallo(el); marcar(el, t); return t; });
+      if (malos.length) { malos[0].focus(); return; }
+      var lines = campos.filter(function (el) { return el.type !== "checkbox" && el.value.trim(); }).map(function (el) { return el.name + ": " + el.value.trim(); });
       location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(form.getAttribute("data-subject") || "Falling Walls Lab Madrid") + "&body=" + encodeURIComponent(lines.join("\n"));
       var m = form.querySelector(".form-msg"); if (m) m.classList.add("is-visible");
     });
@@ -513,8 +551,17 @@
   /* ==========================================================================
      MAPA DE LABS (d3 + world-atlas)
      ========================================================================== */
+  // Las librerías del mapa pesan, así que se cargan cuando el mapa está a punto de verse
+  function cargar(src, listo) { var s = document.createElement("script"); s.src = src; s.onload = listo; document.head.appendChild(s); }
   var mapBox = document.querySelector("[data-labmap]");
-  if (mapBox && window.FW_LABS && window.d3 && window.topojson) {
+  if (mapBox && window.FW_LABS) {
+    var cargarMapa = function () { cargar("assets/vendor/d3.min.js", function () { cargar("assets/vendor/topojson-client.min.js", pintarMapa); }); };
+    if ("IntersectionObserver" in window) {
+      var ioMapa = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ioMapa.disconnect(); cargarMapa(); } }, { rootMargin: "600px" });
+      ioMapa.observe(mapBox);
+    } else cargarMapa();
+  }
+  function pintarMapa() {
     var labs = window.FW_LABS, compact = mapBox.hasAttribute("data-compact");
     var W = 960, H = 470, BERLIN = [13.405, 52.52];
     var svg = d3.select(mapBox).append("svg").attr("class", "map").attr("viewBox", "0 0 " + W + " " + H).attr("role", "img").attr("aria-label", "Mapa de Falling Walls Labs con rutas hacia Berlín");
