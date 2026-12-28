@@ -546,22 +546,10 @@ section.brickwall--hero .hero-panel > *, section.spot .hero-panel > * { max-widt
 .seg button:last-child { border-right: 0; }
 .seg button[aria-pressed="true"] { background: var(--red); color: #fff; }
 
-/* ---------- Formularios ---------- */
-.form { display: grid; gap: 16px; }
-.form label { font-family: var(--sub); font-weight: 700; font-size: 1rem; display: block; margin-bottom: 6px; }
-.form input, .form select, .form textarea { width: 100%; padding: 13px 14px; border: 2px solid var(--g22); background: #fff; font: 1rem var(--body); color: var(--g80); }
-.form input:focus, .form select:focus, .form textarea:focus { border-color: var(--red); outline: none; }
-.form .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-@media (max-width: 600px) { .form .row { grid-template-columns: minmax(0, 1fr); } }
-.form .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
-.form .check input { width: auto; margin-top: 4px; }
-.form-legal { font-family: var(--sub); font-size: .92rem; color: var(--g50); line-height: 1.4; }
-.form-msg { padding: 14px 16px; background: var(--red-15); border-left: 6px solid var(--red); display: none; }
-.form-msg.is-visible { display: block; }
-.form button[disabled] { opacity: .6; cursor: progress; }
-.form-error { margin: 6px 0 0; font: 600 1rem/1.35 var(--sub); color: var(--red-dark); }
-.form [aria-invalid="true"] { border-color: var(--red); }
-.form-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+/* ---------- Correo de contacto ---------- */
+.correo { margin: 28px 0; font: 700 clamp(1.35rem, 4.2vw, 2.6rem)/1.2 var(--title); overflow-wrap: anywhere; }
+.correo a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.nota-datos { font-family: var(--sub); font-size: .92rem; color: var(--g50); line-height: 1.4; }
 
 /* ---------- Vídeo ---------- */
 
@@ -746,11 +734,11 @@ section.brickwall--hero .hero-panel > *, section.spot .hero-panel > * { max-widt
    ========================================================================== */
 .intro, .page-head p, .hero p, .hero-panel p, .brickwall__msg p, .card__body p, .cta-strip p,
 .facts, .podium em, .pillar p, .timeline p, .vt__text p, .benefit p, .lab-card p, .about-text__body p,
-.form label.check, .quote cite, figcaption:not(.credit) {
+.quote cite, figcaption:not(.credit) {
   font-family: var(--body) !important; font-size: 18px !important; line-height: 1.55;
 }
 .podium strong { font-size: 18px; }
-.vt__media figcaption, .credit, .small, .form-legal, .breadcrumb { font-size: 15px !important; }
+.vt__media figcaption, .credit, .small, .nota-datos, .breadcrumb { font-size: 15px !important; }
 /* Línea del formato: misma estructura que la historia, el tiempo baja de 3:00 a 0:00 */
 .vt--pitch .vt__year { font-variant-numeric: tabular-nums; }
 .vt--pitch .vt__text p { font-style: italic; color: var(--g50); }
@@ -804,7 +792,6 @@ section.brickwall--hero .hero-panel > *, section.spot .hero-panel > * { max-widt
 
 /* ---------- Legibilidad ----------
    Enlaces dentro de un texto siempre subrayados, y rojo más oscuro sobre gris. */
-.legal p a:not(.btn), .legal li a, .small a, .intro a, .form-legal a, .form .check a, .form-msg a, .footer-note a { text-decoration: underline; }
+.legal p a:not(.btn), .legal li a, .small a, .intro a, .nota-datos a, .footer-note a { text-decoration: underline; }
 .section--grey a:not(.btn):not(.tile):not(.barra) { color: var(--red-dark); }
-.form-msg a { color: var(--red-dark); }
 .legal a { overflow-wrap: anywhere; }

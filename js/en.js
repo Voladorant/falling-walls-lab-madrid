@@ -1,4 +1,4 @@
-/* Textos en inglés de la cabecera, el pie, los avisos, los formularios y el mapa.
+/* Textos en inglés de la cabecera, el pie, los avisos y el mapa.
    Solo lo cargan las páginas de en/. A la izquierda va el texto tal como está en main.js o data.js. */
 window.FW_EN = {
   // Cabecera y pie
@@ -38,11 +38,7 @@ window.FW_EN = {
   "Siguiente": "Next",
   "Foto": "Photo",
 
-  // Formularios
-  "Marca la casilla para poder continuar.": "Please tick the box to continue.",
-  "Escribe tu correo.": "Please enter your email.",
-  "Rellena este campo.": "Please fill in this field.",
-  "Revisa el correo. Debe ser como nombre@dominio.es.": "Please check the email. It should look like name@domain.com.",
+  // Muro de preguntas
   "Nuestra pregunta para el muro es": "Our question for the wall is",
 
   // Mapa

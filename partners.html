@@ -73,7 +73,7 @@
               <p>Su especialidad, un espacio y su talento.</p>
               <h4>Qué recibe</h4>
               <p>Estudiantes que la representan y un lugar en el relato de Falling Walls.</p>
-              <a class="btn" href="#contacto" data-motivo="Sumar a mi universidad o facultad">Quiero sumarme</a>
+              <a class="btn" href="#contacto" data-subject="Sumar a mi universidad o facultad">Quiero sumarme</a>
             </div>
             <div class="arco__ficha arco__ficha--2" id="pieza-docentes" role="tabpanel" aria-labelledby="docentes" hidden>
               <h3>Profesorado</h3>
@@ -81,7 +81,7 @@
               <p>Su voz. Da a conocer el Lab en el aula, detecta ideas y las acompaña.</p>
               <h4>Qué recibe</h4>
               <p>Participación en mesas y charlas, e invitación a la final.</p>
-              <a class="btn" href="#contacto" data-motivo="Participar como docente">Quiero sumarme</a>
+              <a class="btn" href="#contacto" data-subject="Participar como docente">Quiero sumarme</a>
             </div>
             <div class="arco__ficha arco__ficha--3" id="pieza-empresas" role="tabpanel" aria-labelledby="empresas">
               <h3>Empresas y partners</h3>
@@ -89,7 +89,7 @@
               <p>Patrocinio y expertos para una mesa, un taller o la final.</p>
               <h4>Qué recibe</h4>
               <p>Presencia en los encuentros, en la final y en la web, y contacto con talento diverso.</p>
-              <a class="btn" href="#contacto" data-motivo="Ser partner">Quiero sumarme</a>
+              <a class="btn" href="#contacto" data-subject="Ser partner de Falling Walls Lab Madrid 2027">Quiero sumarme</a>
             </div>
             <div class="arco__ficha arco__ficha--4" id="pieza-finalistas" role="tabpanel" aria-labelledby="finalistas" hidden>
               <h3>Antiguos finalistas</h3>
@@ -97,7 +97,7 @@
               <p>Su experiencia en charlas y talleres.</p>
               <h4>Qué recibe</h4>
               <p>Dossier, plantillas y la comunidad de Falling Walls.</p>
-              <a class="btn" href="#contacto" data-motivo="Colaborar como antiguo finalista">Quiero sumarme</a>
+              <a class="btn" href="#contacto" data-subject="Colaborar como antiguo finalista">Quiero sumarme</a>
             </div>
           </div>
         </div>
@@ -151,7 +151,7 @@
             <p class="intro">Una iniciativa para llevar Falling Walls a las facultades de la mano del profesorado.</p>
             <p>La East Side Gallery convirtió el muro de Berlín en un lugar donde hablar. Queremos que cada aula hable de los muros que quedan por romper en su disciplina, ya sean científicos, sociales, tecnológicos, culturales o educativos.</p>
             <p>No hace falta organizar un gran evento. Basta con una presentación breve, un debate con tus estudiantes o la visita de un antiguo finalista.</p>
-            <p style="margin-top:24px"><a class="btn" href="#contacto" data-motivo="Pedir una sesión de Walls That Speak">Pedir una sesión</a></p>
+            <p style="margin-top:24px"><a class="btn" href="#contacto" data-subject="Pedir una sesión de Walls That Speak">Pedir una sesión</a></p>
           </div>
           <div class="muro" data-muro>
             <div class="muro__pared" role="group" aria-label="Preguntas de Walls That Speak">
@@ -162,7 +162,7 @@
             </div>
             <div class="muro__form">
               <label for="m-pregunta">¿Qué pregunta pondría tu facultad en el muro?</label>
-              <div><input id="m-pregunta" maxlength="90" placeholder="Escríbela y mira cómo queda" autocomplete="off"><a class="btn" href="#contacto" data-motivo="Pedir una sesión de Walls That Speak" data-lleva-pregunta>Proponerla</a></div>
+              <div><input id="m-pregunta" maxlength="90" placeholder="Escríbela y mira cómo queda" autocomplete="off"><a class="btn" href="#contacto" data-subject="Pedir una sesión de Walls That Speak" data-lleva-pregunta>Proponerla</a></div>
             </div>
           </div>
         </div>
@@ -177,31 +177,11 @@
     </section>
 
     <section class="section" id="contacto">
-      <div class="wrap split" style="align-items:start">
-        <div>
-          <h2>Contacto</h2>
-          <p class="intro">Cuéntanos cómo te gustaría colaborar y te enviaremos el dossier de partners de la edición 2027.</p>
-          <p>Si das clase y quieres llevar Walls That Speak a tu facultad, elígelo en el formulario y cuéntanos qué te gustaría hacer.</p>
-          <p class="small">También en <span data-mail>fallingwallsspain [arroba] gmail.com</span></p>
-        </div>
-        <form class="form" data-form="partners" data-subject="Colaboración con Falling Walls Lab Madrid 2027" novalidate>
-          <div class="form-trampa" aria-hidden="true"><label>No rellenes este campo<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
-          <div><label for="p-motivo">¿Qué te interesa?</label><select id="p-motivo" name="Motivo"><option value="Ser partner">Ser partner</option><option value="Sumar a mi universidad o facultad">Sumar a mi universidad o facultad</option><option value="Participar como docente">Participar como docente</option><option value="Colaborar como antiguo finalista">Colaborar como antiguo finalista</option><option value="Pedir una sesión de Walls That Speak">Pedir una sesión de Walls That Speak</option></select></div>
-          <div class="row">
-            <div><label for="p-nombre">Nombre</label><input id="p-nombre" name="Nombre" required maxlength="100" autocomplete="name"></div>
-            <div><label for="p-org">Organización o facultad</label><input id="p-org" name="Organización" required maxlength="150" autocomplete="organization"></div>
-          </div>
-          <div><label for="p-email">Correo</label><input id="p-email" name="Correo" type="email" required maxlength="150" inputmode="email" autocomplete="email"></div>
-          <div><label for="p-msg">Mensaje</label><textarea id="p-msg" name="Mensaje" rows="4" maxlength="1500"></textarea></div>
-          <label class="check"><input type="checkbox" name="privacidad" required> <span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</span></label>
-          <p class="form-legal">Usaremos tus datos solo para responder a tu mensaje y no los cederemos a terceros. Puedes ejercer tus derechos escribiendo a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
-          <div><button class="btn" type="submit">Enviar</button></div>
-          <div role="status">
-            <p class="form-msg" data-msg="ok">Mensaje enviado. Te responderemos a tu correo.</p>
-            <p class="form-msg" data-msg="error">No se ha podido enviar. Inténtalo de nuevo o escríbenos a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
-            <p class="form-msg" data-msg="correo">Hemos abierto tu programa de correo con los datos. <strong>Falta que pulses Enviar allí.</strong> Si no se ha abierto, escríbenos a <span data-mail>fallingwallsspain [arroba] gmail.com</span>.</p>
-          </div>
-        </form>
+      <div class="wrap">
+        <h2>Contacto</h2>
+        <p class="intro">Escríbenos y cuéntanos cómo te gustaría colaborar. Te enviaremos el dossier de partners de la edición 2027. Si das clase, dinos también qué te gustaría hacer en tu facultad.</p>
+        <p class="correo"><span data-mail data-subject="Colaboración con Falling Walls Lab Madrid 2027">fallingwallsspain [arroba] gmail.com</span></p>
+        <p class="nota-datos">Usaremos tus datos solo para responderte, como explica la <a href="privacidad.html">política de privacidad</a>.</p>
       </div>
     </section>
   </main>
