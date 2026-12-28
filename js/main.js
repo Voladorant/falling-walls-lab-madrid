@@ -80,7 +80,7 @@
       "</ul></div>" +
     "</div>" +
     '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + " Falling Walls Lab Spain · Madrid</span>" +
-    '<span>Foto inferior: Berlín, noviembre de 1989 · autoría pendiente de confirmar</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <button type="button" data-consent-open>Configurar cookies</button></span></div>' +
+    '<span>Foto inferior, Berlín, noviembre de 1989 · autoría pendiente de confirmar</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <button type="button" data-consent-open>Configurar cookies</button></span></div>' +
     "</div></footer>";
 
   var h = document.getElementById("site-header"); if (h) h.outerHTML = header;
