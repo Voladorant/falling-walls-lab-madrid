@@ -10,6 +10,7 @@
     email: "fallingwallsspain@gmail.com",
     emailMuseo: "culturacientifica@mncn.csic.es",
     instagram: "https://www.instagram.com/falling_walls_lab_spain/",
+    linkedin: "https://www.linkedin.com/company/falling-walls-lab-madrid-spain/",
     youtube: "https://www.youtube.com/@FallingWallsFoundation",
     labInternacional: "https://falling-walls.com/lab"
   };
@@ -37,6 +38,7 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
   var ICONS = {
+    li: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 8.7h3.9V21H3.2zM5.15 2.8a2.25 2.25 0 1 1 0 4.5 2.25 2.25 0 0 1 0-4.5zM9.5 8.7h3.7v1.7h.05c.52-.95 1.8-2 3.7-2 3.95 0 4.7 2.6 4.7 5.95V21h-3.9v-5.9c0-1.4 0-3.2-1.95-3.2s-2.25 1.5-2.25 3.1V21H9.5z"/></svg>',
     ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>',
     yt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm10 8.2L3.6 6H3v.4l9 6.6 9-6.6V6h-.6L12 12.2z"/></svg>'
@@ -67,6 +69,7 @@
         '<p class="footer-note">Falling Walls Lab Madrid, Spain es un evento organizado de manera independiente. Los organizadores son socios independientes de la Falling Walls Foundation. <a href="el-lab.html#about">Sobre Falling Walls Lab</a></p>' +
         '<div class="social">' +
           '<a href="' + CONFIG.instagram + '" target="_blank" rel="noopener" aria-label="Instagram">' + ICONS.ig + "</a>" +
+          '<a href="' + CONFIG.linkedin + '" target="_blank" rel="noopener" aria-label="LinkedIn">' + ICONS.li + "</a>" +
           '<a href="' + CONFIG.youtube + '" target="_blank" rel="noopener" aria-label="YouTube">' + ICONS.yt + "</a>" +
           '<a href="mailto:' + CONFIG.email + '" aria-label="Correo">' + ICONS.mail + "</a>" +
         "</div>" +
@@ -80,7 +83,7 @@
       "</ul></div>" +
     "</div>" +
     '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + " Falling Walls Lab Spain · Madrid</span>" +
-    '<span>Foto inferior, Berlín, noviembre de 1989 · autoría pendiente de confirmar</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <button type="button" data-consent-open>Configurar cookies</button></span></div>' +
+    '<span>Foto inferior, Berlín, noviembre de 1989</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <button type="button" data-consent-open>Configurar cookies</button></span></div>' +
     "</div></footer>";
 
   var h = document.getElementById("site-header"); if (h) h.outerHTML = header;
@@ -214,7 +217,7 @@
     if ("IntersectionObserver" in window && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
       var seen = new IntersectionObserver(function (es) {
         if (!es[0].isIntersecting) return; seen.disconnect();
-        var keys = [36, 26, 70, 36], i = 0;
+        var keys = [29, 26, 70, 29], i = 0;
         (function next() { if (touched || i >= keys.length) return; box.style.transition = "none"; animateTo(keys[i++], next); })();
       }, { threshold: 0.5 });
       seen.observe(box);
