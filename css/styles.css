@@ -675,3 +675,26 @@ section.brickwall--hero .hero-panel > *, section.spot .hero-panel > * { max-widt
 .vt--pitch { margin-bottom: 40px; }
 .vt__cta { text-align: center; margin: 56px 0 0; }
 @media (max-width: 860px) { .vt__cap { left: 0; transform: none; } }
+/* ---------- Portada: Temporada 2026 (mosaico de fotos) ---------- */
+.season__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 40px; flex-wrap: wrap; margin-bottom: 32px; }
+.season__head h2 { font-size: clamp(2.2rem, 5.4vw, 4.2rem); line-height: 1; text-transform: uppercase; margin: 0 0 14px; }
+.season__head p { margin: 0; }
+.season__grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: repeat(2, 310px); }
+.tile { position: relative; overflow: hidden; display: block; background: #111; color: #fff; }
+.tile:first-child { grid-row: span 2; }
+.tile:hover { text-decoration: none; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.66) 26%, rgba(0,0,0,0) 62%); }
+.tile:hover img, .tile:focus-visible img { transform: scale(1.05); }
+.tile__body { position: absolute; z-index: 1; left: 0; right: 56px; bottom: 0; padding: clamp(18px, 2vw, 28px); padding-right: 6px; display: flex; flex-direction: column; align-items: flex-start; }
+.tile__label { background: var(--red); font: 700 1rem/1.2 var(--sub); text-transform: uppercase; padding: 6px 10px; margin-bottom: 12px; }
+.tile strong { font-family: var(--title); font-weight: 700; font-size: 1.35rem; text-wrap: balance; line-height: 1.1; text-transform: uppercase; }
+.tile:first-child strong { font-size: clamp(1.5rem, 3.6vw, 2.8rem); }
+.tile__text { margin-top: 6px; line-height: 1.35; }
+.tile__go { position: absolute; z-index: 1; right: 0; bottom: 0; width: 56px; height: 56px; display: grid; place-items: center; background: var(--red); font-size: 1.5rem; transition: width .3s, height .3s; }
+.tile:hover .tile__go, .tile:focus-visible .tile__go { width: 72px; height: 72px; }
+@media (max-width: 860px) {
+  .season__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 330px; }
+  .tile:first-child { grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .tile img, .tile__go { transition: none; } .tile:hover img, .tile:focus-visible img { transform: none; } }
