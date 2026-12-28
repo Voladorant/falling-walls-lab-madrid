@@ -111,8 +111,11 @@
   document.querySelectorAll(".lang a").forEach(function (a) { a.addEventListener("click", function () { a.hash = location.hash; }); });
 
   /* ---------- Correo de contacto en los textos ---------- */
+  function correoCon(asunto, texto) {
+    return "mailto:" + CONFIG.email + (asunto ? "?subject=" + encodeURIComponent(asunto) : "") + (texto ? "&body=" + encodeURIComponent(texto) : "");
+  }
   document.querySelectorAll("[data-mail]").forEach(function (el) {
-    el.innerHTML = '<a href="mailto:' + CONFIG.email + '">' + CONFIG.email + "</a>";
+    el.innerHTML = '<a href="' + correoCon(el.getAttribute("data-subject")) + '">' + CONFIG.email + "</a>";
   });
 
   /* ---------- Menú móvil ---------- */
@@ -540,37 +543,15 @@
     animated.forEach(function (el) { io.observe(el); });
   } else animated.forEach(function (el) { el.classList.add("is-in"); });
 
-  /* ---------- Formularios (se envían con api/enviar.mjs) ----------
-     Validación con avisos en español y trampa para robots: el campo oculto «web»
-     tiene que llegar vacío y nadie rellena un formulario en menos de 3 segundos. */
-  var CORREO_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  function fallo(el) {
-    var v = el.value.trim();
-    if (el.type === "checkbox") return el.required && !el.checked ? t("Marca la casilla para poder continuar.") : "";
-    if (el.required && !v) return el.type === "email" ? t("Escribe tu correo.") : t("Rellena este campo.");
-    if (el.type === "email" && v && !CORREO_OK.test(v)) return t("Revisa el correo. Debe ser como nombre@dominio.es.");
-    return "";
-  }
-  function marcar(el, texto) {
-    var id = "err-" + (el.id || el.name), p = document.getElementById(id);
-    if (!p && texto) {
-      p = document.createElement("p"); p.id = id; p.className = "form-error";
-      (el.closest(".check") || el).insertAdjacentElement("afterend", p);
-    }
-    if (p) { p.textContent = texto; p.hidden = !texto; }
-    if (texto) { el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", id); }
-    else { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); }
-  }
-  function mensaje(form, cual) {
-    form.querySelectorAll("[data-msg]").forEach(function (m) { m.classList.toggle("is-visible", m.getAttribute("data-msg") === cual); });
-  }
-  function abrirCorreo(form, campos) {
-    var lineas = campos.filter(function (el) { return el.type !== "checkbox" && el.value.trim(); }).map(function (el) { return el.name + ": " + el.value.trim(); });
-    location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent(form.getAttribute("data-subject")) + "&body=" + encodeURIComponent(lineas.join("\n"));
-  }
-  // «Pedir una sesión» lleva al formulario con el motivo ya elegido
-  document.querySelectorAll("[data-motivo]").forEach(function (a) {
-    a.addEventListener("click", function () { document.querySelector("[name=Motivo]").value = a.getAttribute("data-motivo"); });
+  /* ---------- Botones que abren un correo ---------- */
+  // Los botones de Partners abren un correo con el asunto puesto. También bajan a Contacto,
+  // donde se ve la dirección, por si el ordenador no tiene programa de correo
+  document.querySelectorAll("a[data-subject]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var campo = a.hasAttribute("data-lleva-pregunta") && document.getElementById("m-pregunta"), pregunta = campo ? campo.value.trim() : "";
+      var texto = pregunta && t("Nuestra pregunta para el muro es") + (EN ? " “" : " «") + pregunta + (EN ? "”" : "»");
+      setTimeout(function () { location.href = correoCon(a.getAttribute("data-subject"), texto); });
+    });
   });
 
   /* ---------- Arco de piezas y muro de preguntas (Partners) ---------- */
@@ -587,36 +568,8 @@
     piezas.forEach(function (p) {
       p.addEventListener("click", function () { piezas.forEach(function (x) { x.classList.toggle("is-on", x === p && !p.classList.contains("is-on")); }); });
     });
-    // Lo que se escribe aparece en el muro. No se guarda ni se envía hasta mandar el formulario
+    // Lo que se escribe aparece en el muro. No se guarda ni se envía hasta mandar el correo
     campo.addEventListener("input", function () { tuya.textContent = campo.value.trim() || vacia; tuya.parentNode.classList.toggle("is-on", !!campo.value.trim()); });
-    muro.querySelector("[data-lleva-pregunta]").addEventListener("click", function () {
-      if (campo.value.trim()) document.querySelector("[name=Mensaje]").value = t("Nuestra pregunta para el muro es") + (EN ? " “" : " «") + campo.value.trim() + (EN ? "”" : "»");
-    });
-  });
-  document.querySelectorAll("form[data-form]").forEach(function (form) {
-    var inicio = Date.now(), campos = Array.prototype.filter.call(form.elements, function (el) { return /INPUT|TEXTAREA|SELECT/.test(el.tagName) && el.name !== "web"; });
-    campos.forEach(function (el) {
-      el.addEventListener(el.type === "checkbox" ? "change" : "blur", function () { if (el.type === "checkbox" || el.value) marcar(el, fallo(el)); });
-      el.addEventListener("input", function () { if (el.hasAttribute("aria-invalid")) marcar(el, fallo(el)); });
-    });
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (form.elements.web.value || Date.now() - inicio < 3000) return;
-      var malos = campos.filter(function (el) { var t = fallo(el); marcar(el, t); return t; });
-      if (malos.length) { malos[0].focus(); return; }
-      var boton = form.querySelector("button[type=submit]"), datos = { formulario: form.getAttribute("data-form"), web: form.elements.web.value, idioma: EN ? "en" : "es" };
-      campos.forEach(function (el) { datos[el.name] = el.type === "checkbox" ? el.checked : el.value.trim(); });
-      mensaje(form, "");
-      boton.disabled = true;
-      fetch("/api/enviar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) })
-        .then(function (r) { return r.ok ? "ok" : r.status === 503 || r.status === 404 ? "correo" : "error"; }, function () { return "error"; })
-        .then(function (que) {
-          boton.disabled = false;
-          if (que === "correo") abrirCorreo(form, campos); // el envío directo aún no está configurado
-          if (que === "ok") form.reset();
-          mensaje(form, que);
-        });
-    });
   });
 
   /* ==========================================================================
