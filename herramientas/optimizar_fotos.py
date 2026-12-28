@@ -11,6 +11,7 @@ from PIL import Image, ImageOps
 
 RAIZ = Path(__file__).resolve().parent.parent / "assets" / "fotos"
 ANCHOS = (640, 1200, 2000)
+CALIDAD = 88
 
 (RAIZ / "web").mkdir(exist_ok=True)
 for foto in sorted(p for p in RAIZ.iterdir() if p.suffix in (".jpg", ".webp")):
@@ -23,6 +24,6 @@ for foto in sorted(p for p in RAIZ.iterdir() if p.suffix in (".jpg", ".webp")):
     for ancho in ANCHOS:
         w = min(ancho, img.width)
         copia = img if w == img.width else img.resize((w, round(img.height * w / img.width)), Image.LANCZOS)
-        copia.save(RAIZ / "web" / f"{foto.stem}-{ancho}.webp", quality=80, method=5, icc_profile=icc or b"")
+        copia.save(RAIZ / "web" / f"{foto.stem}-{ancho}.webp", quality=CALIDAD, method=5, icc_profile=icc or b"")
         if w < ancho:
             break

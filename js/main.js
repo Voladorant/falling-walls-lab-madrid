@@ -88,7 +88,7 @@
       "</ul></div>" +
     "</div>" +
     '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + " Falling Walls Lab Spain · Madrid</span>" +
-    '<span>Foto inferior, Berlín, noviembre de 1989</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <button type="button" data-consent-open>Configurar cookies</button></span></div>' +
+    '<span>Foto inferior, Berlín, noviembre de 1989</span><span><a href="aviso-legal.html">Aviso legal</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a></span></div>' +
     "</div></footer>";
 
   var h = document.getElementById("site-header"); if (h) h.outerHTML = header;
@@ -111,77 +111,32 @@
   });
 
   /* ==========================================================================
-     CONSENTIMIENTO DE COOKIES
-     Esta web no usa cookies de analítica ni publicidad. Solo pide permiso para
-     el contenido externo (vídeos de YouTube). La elección se guarda en el
-     navegador (fwl-consent) durante 12 meses.
+     AVISO DE COOKIES
+     Esta web no usa cookies de analítica ni publicidad ni carga contenido de
+     terceros (los vídeos son enlaces a YouTube). El aviso solo informa, y se
+     recuerda en el navegador (fwl-consent) durante 12 meses.
      ========================================================================== */
   var CONSENT_KEY = "fwl-consent";
-  function getConsent() {
-    try { var c = JSON.parse(store(CONSENT_KEY) || "null"); if (c && Date.now() - c.t < 365 * 864e5) return c; } catch (e) {}
-    return null;
+  function avisoVisto() {
+    try { var c = JSON.parse(store(CONSENT_KEY) || "null"); return !!c && Date.now() - c.t < 365 * 864e5; } catch (e) { return false; }
   }
-  function setConsent(ext) { store(CONSENT_KEY, JSON.stringify({ externo: !!ext, t: Date.now() })); }
-  function hasExternal() { var c = getConsent(); return !!(c && c.externo); }
-
-  function showConsent(config) {
-    var old = document.querySelector(".consent"); if (old) old.remove();
-    var c = getConsent();
-    var box = document.createElement("div");
-    box.className = "consent" + (config ? " is-config" : "");
-    box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Preferencias de cookies");
-    box.innerHTML =
+  if (!avisoVisto()) {
+    var aviso = document.createElement("div");
+    aviso.className = "consent";
+    aviso.setAttribute("role", "region"); aviso.setAttribute("aria-label", "Aviso de cookies");
+    aviso.innerHTML =
       "<h4>Tu privacidad</h4>" +
-      '<p>Solo usamos el almacenamiento técnico imprescindible. Los vídeos de YouTube se cargan únicamente si lo aceptas. <a href="cookies.html">Más información</a></p>' +
-      '<div class="opts">' +
-        '<label><input type="checkbox" checked disabled> Necesarias (siempre activas): recordar esta elección.</label>' +
-        '<label><input type="checkbox" id="cExt"' + (c && c.externo ? " checked" : "") + "> Contenido externo: vídeos de YouTube.</label>" +
-      "</div>" +
-      '<div class="row">' +
-        '<button class="btn" type="button" data-c="all">Aceptar todo</button>' +
-        '<button class="btn btn--line" type="button" data-c="none">Solo necesarias</button>' +
-        '<button class="btn btn--line" type="button" data-c="cfg">' + (config ? "Guardar selección" : "Configurar") + "</button>" +
-      "</div>";
-    document.body.appendChild(box);
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-c]"); if (!b) return;
-      var v = b.getAttribute("data-c");
-      if (v === "cfg" && !box.classList.contains("is-config")) { box.classList.add("is-config"); b.textContent = "Guardar selección"; return; }
-      setConsent(v === "all" ? true : v === "none" ? false : box.querySelector("#cExt").checked);
-      box.remove();
+      '<p>Esta web no usa cookies de analítica ni de publicidad. <a href="cookies.html">Más información</a></p>' +
+      '<div class="row"><button class="btn" type="button">Entendido</button></div>';
+    document.body.appendChild(aviso);
+    aviso.querySelector("button").addEventListener("click", function () {
+      store(CONSENT_KEY, JSON.stringify({ t: Date.now() }));
+      aviso.remove();
     });
   }
-  if (!getConsent()) showConsent(false);
-  document.addEventListener("click", function (e) { if (e.target.closest("[data-consent-open]")) showConsent(true); });
-
-  /* ---------- Vídeos de YouTube (con consentimiento) ---------- */
-  function loadVideo(box) {
-    var btn = box.querySelector(":scope > button");
-    var ifr = document.createElement("iframe");
-    ifr.src = "https://www.youtube-nocookie.com/embed/" + box.getAttribute("data-youtube") + "?autoplay=1&rel=0";
-    ifr.title = (btn && btn.getAttribute("aria-label")) || "Vídeo";
-    ifr.allow = "autoplay; encrypted-media; picture-in-picture"; ifr.allowFullscreen = true;
-    box.innerHTML = ""; box.appendChild(ifr);
-  }
-  document.querySelectorAll("[data-youtube]").forEach(function (box) {
-    var btn = box.querySelector(":scope > button"); if (!btn) return;
-    btn.addEventListener("click", function () {
-      if (hasExternal()) return loadVideo(box);
-      var gate = document.createElement("div");
-      gate.className = "video__consent";
-      gate.innerHTML = "<p>Este vídeo se carga desde YouTube, que puede guardar datos de tu navegación. ¿Quieres verlo?</p>" +
-        '<div><button class="btn" type="button" data-v="once">Sí, esta vez</button><button class="btn btn--white" type="button" data-v="always">Siempre</button></div>';
-      box.appendChild(gate);
-      gate.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-v]"); if (!b) return;
-        if (b.getAttribute("data-v") === "always") setConsent(true);
-        loadVideo(box);
-      });
-    });
-  });
 
   /* ---------- Visor de imágenes (clic para ampliar) ---------- */
-  var zoomables = Array.prototype.slice.call(document.querySelectorAll("img.zoom, .masonry img, .carousel img"));
+  var zoomables = Array.prototype.slice.call(document.querySelectorAll("img.zoom, .fotos img, .carousel img"));
   if (zoomables.length) {
     var lb = document.createElement("dialog");
     lb.className = "lightbox";
@@ -190,18 +145,24 @@
       '<button class="lightbox__prev" type="button" aria-label="Anterior">‹</button>' +
       '<button class="lightbox__next" type="button" aria-label="Siguiente">›</button>';
     document.body.appendChild(lb);
-    var lbImg = lb.querySelector("img"), lbCap = lb.querySelector("p"), idx = 0;
+    var lbImg = lb.querySelector("img"), lbCap = lb.querySelector("p"), idx = 0, grupo = zoomables;
     function caption(img) { var fc = img.closest("figure") && img.closest("figure").querySelector("figcaption"); return (fc && fc.textContent) || img.alt || ""; }
     function open(i) {
-      idx = (i + zoomables.length) % zoomables.length;
-      var img = zoomables[idx];
+      idx = (i + grupo.length) % grupo.length;
+      var img = grupo[idx];
       lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = caption(img);
       if (!lb.open) { if (lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); }
     }
-    zoomables.forEach(function (img, i) {
+    // Las flechas pasan solo las fotos de la misma galería
+    function abrir(img) {
+      var caja = img.closest(".fotos, .carousel");
+      grupo = zoomables.filter(function (z) { return z.closest(".fotos, .carousel") === caja; });
+      open(grupo.indexOf(img));
+    }
+    zoomables.forEach(function (img) {
       img.classList.add("zoom"); img.tabIndex = 0; img.setAttribute("role", "button");
-      img.addEventListener("click", function () { open(i); });
-      img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
+      img.addEventListener("click", function () { abrir(img); });
+      img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(img); } });
     });
     lb.addEventListener("click", function (e) {
       if (e.target.closest(".lightbox__prev")) return open(idx - 1);
@@ -221,13 +182,13 @@
       if (e.pointerType !== "mouse") return;
       touched = true;
       var r = box.getBoundingClientRect();
-      set(Math.max(+range.min || 0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)).toFixed(1));
+      set(Math.max(+range.min || 0, Math.min(+range.max || 100, ((e.clientX - r.left) / r.width) * 100)).toFixed(1));
     });
     // Pequeña animación inicial para invitar a moverlo
     if ("IntersectionObserver" in window && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
       var seen = new IntersectionObserver(function (es) {
         if (!es[0].isIntersecting) return; seen.disconnect();
-        var keys = [29, 26, 70, 29], i = 0;
+        var keys = [43, 28, 70, 43], i = 0;
         (function next() { if (touched || i >= keys.length) return; box.style.transition = "none"; animateTo(keys[i++], next); })();
       }, { threshold: 0.5 });
       seen.observe(box);
@@ -378,6 +339,7 @@
     var grid = box.querySelector(".brickwall__grid");
     var clickMode = box.getAttribute("data-brickwall") === "click";
     var img = box.getAttribute("data-wall-img"), ratio = parseFloat(box.getAttribute("data-wall-ratio")) || 1.5;
+    var wallY = parseFloat(box.getAttribute("data-wall-y")); if (isNaN(wallY)) wallY = 0.5; // 0 = arriba, 0.5 = centro
     var narrow = window.innerWidth < 700, cols = narrow ? 6 : 10, rows = narrow ? 5 : 4;
     grid.style.setProperty("--cols", cols); grid.style.setProperty("--rows", rows);
     var bricks = [];
@@ -395,7 +357,7 @@
       var W = box.clientWidth, H = box.clientHeight, cw = W / cols, ch = H / rows;
       var s = Math.max(W / ratio, H) , bw = s * ratio, bh = s;
       if (W / H > ratio) { bw = W; bh = W / ratio; } else { bh = H; bw = H * ratio; }
-      var x0 = (W - bw) / 2, y0 = (H - bh) / 2;
+      var x0 = (W - bw) / 2, y0 = (H - bh) * wallY;
       bricks.forEach(function (b) {
         b.style.backgroundSize = bw + "px " + bh + "px";
         b.style.backgroundPosition = (x0 - b.dataset.c * cw) + "px " + (y0 - b.dataset.r * ch) + "px";
