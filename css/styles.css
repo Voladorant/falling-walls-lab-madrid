@@ -208,7 +208,9 @@ figcaption { font-family: var(--sub); font-size: 1rem; padding-top: 8px; color: 
 .podium .place { display: block; font-family: var(--sub); font-weight: 700; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
 .podium strong { display: block; font-size: 1.15rem; }
 .podium em { display: block; font-style: normal; font-family: var(--sub); color: var(--g50); overflow-wrap: break-word; }
-@media (max-width: 760px) { .podium { grid-template-columns: minmax(0, 1fr); } }
+.podium--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .podium--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .podium, .podium--4 { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Línea temporal ---------- */
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; }
