@@ -38,6 +38,10 @@ window.FW_EN = {
   "Siguiente": "Next",
   "Foto": "Photo",
 
+  // Formato móvil
+  "Leer más": "Read more",
+  "Ver todas las fotos": "See all photos",
+
   // Muro de preguntas
   "Nuestra pregunta para el muro es": "Our question for the wall is",
 

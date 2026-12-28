@@ -1,0 +1,111 @@
+/* ==========================================================================
+   FORMATO MÓVIL
+   Solo se carga en pantallas de hasta 760 px (ver el <link> de cada página).
+   Nada de lo que hay aquí cambia la versión de ordenador, que está en styles.css.
+   ========================================================================== */
+:root { --gutter: 24px; --borde: 24px; }
+.solo-movil { display: revert; }
+
+/* ---------- Más aire ---------- */
+.section { padding: 76px 0; }
+h2 { margin-bottom: .7em; }
+.intro, .page-head p, .hero-panel p, .brickwall__msg p, .cta-strip p, .facts, .podium em, .vt__text p, .benefit p, .lab-card p,
+.about-text__body p, .motivos p, .arco__ficha p, #walls-that-speak p { font-size: 17px !important; line-height: 1.6; }
+.head-row, .season__head { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 28px; }
+.section .cta-row, .section--red .cta-row { margin-top: 4px !important; }
+
+/* ---------- Cabeceras con foto: la foto se ve entera de color y el rojo acompaña al texto ---------- */
+.page-head--photo { min-height: 460px; }
+.page-head--photo::before { content: none; }
+.page-head--photo .wrap { padding: 110px var(--borde) 36px; background: linear-gradient(0deg, var(--red) 0%, var(--red) 58%, rgba(227,6,19,.75) 76%, rgba(227,6,19,0) 100%); }
+.page-head--photo .page-head__color, .spot__color { -webkit-mask-image: none; mask-image: none; }
+section.brickwall--hero .hero-panel, section.spot .hero-panel { padding: 110px var(--borde) 40px; }
+.spot img[src*="fw25-062"] { object-position: 72% 40%; } /* para que se vea a la ponente */
+.page-head h1, .spot .hero-panel h1 { margin-bottom: .45em; }
+
+/* ---------- Portada ---------- */
+.brickwall--hero { aspect-ratio: auto; height: min(calc(100svh - var(--header-h) - 40px), 660px); min-height: 560px; }
+.brickwall--hero[data-wall-y] .brickwall__hint { top: 9%; font-size: 1.05rem; padding: 11px 16px; }
+.cta-strip .btn { width: 100%; }
+.cta-strip p { display: none; } /* ya lo dice la foto, justo encima */
+.season { padding: 48px 0 76px; }
+.map .berlin-label { display: none; }
+.map .lab { stroke: none; }
+
+/* ---------- Tiras que se deslizan con el dedo (temporada, historia y ventajas) ---------- */
+.season__grid, .vt ol, .benefits {
+  display: flex; gap: 16px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none;
+}
+.season__grid::-webkit-scrollbar, .vt ol::-webkit-scrollbar, .benefits::-webkit-scrollbar { display: none; }
+.season__grid > *, .vt ol > *, .benefits > * { flex: 0 0 86%; scroll-snap-align: start; min-width: 0; }
+.tira { display: flex; gap: 4px; margin-top: 22px; }
+.tira i { flex: 1; height: 8px; background: var(--g22); transition: background-color .3s; }
+.tira i.is-vista { background: var(--red); }
+
+.tile, .tile:first-child { display: block; }
+.tile .tile__img, .tile:first-child .tile__img { aspect-ratio: 3 / 2; }
+.tile__text { padding-top: 14px; }
+.tile.reveal { opacity: 1; transform: none; }
+
+.vt { margin-top: 36px; }
+.vt__line { display: none; }
+.vt__item { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 0; }
+.vt__item::before { content: none; }
+.vt__item .vt__text, .vt__item .vt__media { opacity: 1; transform: none !important; }
+.vt__item .vt__year, .vt__item.is-past .vt__year { color: var(--red); }
+.vt__media figcaption { min-height: 2.8em; }
+
+.benefits { margin-top: 0 !important; }
+.benefit.slide-in { opacity: 1; transform: none; background: var(--g08); padding: 30px 26px 36px; }
+.benefit h3 { hyphens: manual; }
+.benefit:hover::before { transform: scaleY(0); }
+.benefit:hover h3 { color: var(--red); }
+.benefit:hover p { color: inherit; }
+
+/* ---------- Bloques largos plegados, con botón para verlos enteros ---------- */
+.plegado--texto > :nth-child(n+2), .plegado--fotos > :nth-child(n+3) { display: none; }
+.desplegar { width: 100%; margin-top: 20px; }
+
+/* ---------- Partners ---------- */
+.motivos { gap: 36px; margin-top: 40px; }
+.motivos > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 22px; align-items: start; }
+.motivos .ladrillos { grid-row: 1 / 3; gap: 3px; margin-top: 4px; }
+.motivos .ladrillos i { height: 14px; }
+.motivos h3 { margin-top: 0; }
+.descargas { margin-top: 44px; }
+.barra__txt { font-size: 1.05rem; }
+.arco__ficha { min-height: 0; }
+#walls-that-speak .split { gap: 48px; }
+.muro__pared { gap: 16px 0; padding: 32px 16px; }
+.muro__form { margin-top: 28px; }
+.muro__form .btn { width: 100%; }
+
+/* ---------- Ediciones ---------- */
+.tabs { margin-bottom: 36px; }
+.tabs { justify-content: space-between; }
+.tabs button { padding: 12px 4px; font-size: clamp(1.05rem, 5vw, 1.25rem); }
+.podium, .podium--4 { gap: 28px; margin-bottom: 44px; }
+.podium li { border-top-width: 4px; padding-top: 16px; }
+
+/* ---------- Inscripciones ---------- */
+.ttl__years { gap: 0; }
+.ttl__years button { font-size: clamp(.95rem, 4.3vw, 1.05rem); padding-inline: 1px; }
+
+/* ---------- Mapa ---------- */
+.map-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-bottom: 44px; }
+.map-stats b { font-size: 2.5rem; }
+.map-legend { flex-direction: column; gap: 6px; font-size: 1rem; }
+.map-panel { gap: 40px; }
+.map-panel > div:last-child { display: flex; flex-direction: column; }
+.lab-card { order: -1; margin: 0 0 28px; }
+.map-list { max-height: 286px; }
+.map-list button { padding-block: 14px; }
+
+/* ---------- Pie ---------- */
+.partners-band { padding: 52px 0 56px; }
+.marquee ul { gap: 52px; padding: 0 26px; }
+.footer-grid { grid-template-columns: 1fr 1fr; gap: 44px 20px; }
+.footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; }
+.site-footer li { margin-bottom: 12px; }
+.footer-bottom { flex-direction: column; gap: 12px; }
