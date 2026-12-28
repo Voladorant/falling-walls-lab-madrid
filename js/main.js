@@ -66,7 +66,7 @@
     '<section class="partners-band" aria-label="Organizan y apoyan"><div class="wrap"><p class="partners-band__title">Organizan y apoyan</p></div>' +
     '<div class="marquee">' + logoList + logoList.replace(/<img /g, '<img aria-hidden="true" ').replace(/alt="[^"]*"/g, 'alt=""') + "</div></section>";
 
-  var wallFade = '<div class="wall-fade" aria-hidden="true"><img src="assets/fotos/muro-1989-multitud.jpg" srcset="' + fotoSet("assets/fotos/muro-1989-multitud.jpg") + '" sizes="(max-width: 760px) 160vw, 100vw" alt="" width="2000" height="1248" loading="lazy"></div>';
+  var wallFade = '<div class="wall-fade" aria-hidden="true"><img src="assets/fotos/muro-1989-multitud.jpg" srcset="' + fotoSet("assets/fotos/muro-1989-multitud.jpg") + '" sizes="(max-width: 760px) 130vw, 100vw" alt="" width="2000" height="1248" loading="lazy"></div>';
   var footer = band + wallFade +
     '<footer class="site-footer"><div class="wrap"><div class="footer-grid">' +
       "<div>" +
