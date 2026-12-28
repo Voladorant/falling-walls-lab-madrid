@@ -72,6 +72,7 @@ h4 { font-size: 1.15rem; }
 .nav a { font-family: var(--sub); font-weight: 600; font-size: 1.15rem; color: var(--g80); white-space: nowrap; }
 .nav ul a::before { content: "+ "; color: var(--red); font-weight: 700; }
 .nav ul a:hover, .nav ul a[aria-current="page"] { color: var(--red); text-decoration: none; }
+.nav .btn, .nav .btn:hover { color: #fff; }
 .nav .btn { padding: 12px 18px; font-size: 1rem; }
 .nav-toggle { display: none; background: none; border: 0; cursor: pointer; width: 44px; height: 44px; padding: 10px; }
 .nav-toggle span { display: block; height: 3px; background: var(--g80); margin: 5px 0; transition: transform .2s, opacity .2s; }
