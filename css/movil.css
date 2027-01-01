@@ -109,3 +109,7 @@ section.brickwall--hero .hero-panel, section.spot .hero-panel { padding: 110px v
 .footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; }
 .site-footer li { margin-bottom: 12px; }
 .footer-bottom { flex-direction: column; gap: 12px; }
+
+/* ---------- Portada: el recuadro y el titular caben en una línea también en teléfonos estrechos ---------- */
+.hero__status { font-size: clamp(.78rem, 4vw, 1.1rem); }
+.brickwall--hero .hero__title { font-size: clamp(1.8rem, 9.6vw, 2.4rem); }
