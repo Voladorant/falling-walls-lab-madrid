@@ -65,7 +65,7 @@
   var header =
     '<a class="skip" href="' + location.pathname + '#main">' + t("Saltar al contenido") + '</a>' +
     '<header class="site-header"><div class="wrap">' +
-      '<a class="brand" href="' + pag("index.html") + '"><img src="assets/logos/fwlab-madrid.png" alt="Falling Walls Lab Madrid" width="583" height="553"></a>' +
+      '<a class="brand" href="' + pag("index.html") + '"><img src="assets/logos/fwlab-madrid-spain.png" alt="Falling Walls Lab Madrid, Spain" width="678" height="800"></a>' +
       '<button class="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="' + t("Abrir menú") + '"><span></span><span></span><span></span></button>' +
       '<nav class="nav" id="nav" aria-label="' + t("Principal") + '"><ul>' +
         NAV.map(function (n) { return '<li><a href="' + pag(n.href) + '"' + (n.href === current ? ' aria-current="page"' : "") + ">" + t(n.label) + "</a></li>"; }).join("") +
@@ -375,9 +375,12 @@
       var s = Math.max(W / ratio, H) , bw = s * ratio, bh = s;
       if (W / H > ratio) { bw = W; bh = W / ratio; } else { bh = H; bw = H * ratio; }
       var x0 = (W - bw) / 2, y0 = (H - bh) * wallY;
+      // Ladrillos de píxeles enteros; con decimales, Firefox deja una línea entre filas
+      function medidas(n, lado) { for (var v = [], i = 0; i < n; i++) v.push(Math.round((i + 1) * lado) - Math.round(i * lado) + "px"); return v.join(" "); }
+      grid.style.gridTemplateColumns = medidas(cols, cw); grid.style.gridTemplateRows = medidas(rows, ch);
       bricks.forEach(function (b) {
         b.style.backgroundSize = bw + "px " + bh + "px";
-        b.style.backgroundPosition = (x0 - b.dataset.c * cw) + "px " + (y0 - b.dataset.r * ch) + "px";
+        b.style.backgroundPosition = (x0 - Math.round(b.dataset.c * cw)) + "px " + (y0 - Math.round(b.dataset.r * ch)) + "px";
       });
     }
     layout(); window.addEventListener("resize", layout);
