@@ -10,10 +10,10 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 
 RAIZ = Path(__file__).resolve().parent.parent
-VERSION = "v2"
+VERSION = "v3"
 ROJO = (227, 6, 19)
 
-logo = Image.open(RAIZ / "assets/logos/fwlab-madrid.png").convert("RGBA")
+logo = Image.open(RAIZ / "assets/logos/fwlab-madrid-spain.png").convert("RGBA")
 forma = logo.getchannel("A")
 # El borde del PNG tiene motas sueltas. Se amplía, se suaviza y se vuelve a perfilar por la mitad
 forma = forma.resize([v * 4 for v in forma.size], Image.LANCZOS).filter(ImageFilter.GaussianBlur(7))
