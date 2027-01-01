@@ -24,7 +24,7 @@ IGUALES = set("""Falling Walls Lab Madrid|Falling Walls Lab|Partners|Walls That 
 |Introducing Falling Walls|Walls That Speak Sessions|Meet the Breakers|Open Call Session|Labs|Berlin|Free Science for Humanity
 |Error 404|website|summary_large_image|noindex|MedTech|Emerging Talents 2026|Global Finale 2025|Global Finale 2025 · © Falling Walls Foundation
 |Global Finale · © Falling Walls Foundation|© Falling Walls Foundation|Madrid 2026 · CSIC|Labs ·|fwl-consent|IMDEA Materiales
-|Museo Nacional de Ciencias Naturales, Madrid|0577 1989 BERLIN Mauer (1 december)|research break?|Ana Simón Chica|Francis Luciano de León|Sandra Franco Caspueñas|Google|Vercel|aepd.es|delegadoprotecciondatos@csic.es|under a""".replace("\n", "").split("|"))
+|Museo Nacional de Ciencias Naturales, Madrid|0577 1989 BERLIN Mauer (1 december)|research break?|Ana Simón Chica|Francis Luciano de León|Sandra Franco Caspañuelas|Google|Vercel|aepd.es|delegadoprotecciondatos@csic.es|under a""".replace("\n", "").split("|"))
 
 
 def traducir(s):
