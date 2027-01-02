@@ -27,6 +27,7 @@ window.FW_EN = {
   "Términos y condiciones": "Terms and conditions",
   "Privacidad": "Privacy",
 
+  "Pulsa un mes para verlo": "Tap a month to see it",
   // Aviso de cookies y visor de fotos
   "Aviso de cookies": "Cookie notice",
   "Tu privacidad": "Your privacy",

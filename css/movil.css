@@ -104,7 +104,10 @@ section.brickwall--hero .hero-panel, section.spot .hero-panel { padding: 110px v
 
 /* ---------- Pie ---------- */
 .partners-band { padding: 52px 0 56px; }
-.marquee ul { gap: 52px; padding: 0 26px; }
+.logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.logos .wide { grid-column: 1 / -1; }
+.logos img { height: 46px; max-width: min(170px, 100%); }
+.logos .wide img { max-width: 100%; }
 .footer-grid { grid-template-columns: 1fr 1fr; gap: 44px 20px; }
 .footer-grid > :first-child, .footer-grid > :last-child { grid-column: 1 / -1; }
 .site-footer li { margin-bottom: 12px; }
