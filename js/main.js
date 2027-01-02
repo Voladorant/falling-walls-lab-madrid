@@ -74,10 +74,10 @@
     "</div></header>";
 
   /* ---------- Cinta de partners + pie ---------- */
-  var logoList = "<ul>" + PARTNERS.map(function (p) { return '<li' + (p.wide ? ' class="wide"' : "") + '><img src="' + p.src + '" alt="' + esc(t(p.alt)) + '" loading="lazy"></li>'; }).join("") + "</ul>";
+  var logoList = "<ul class=\"logos\">" + PARTNERS.map(function (p) { return '<li' + (p.wide ? ' class="wide"' : "") + '><img src="' + p.src + '" alt="' + esc(t(p.alt)) + '" loading="lazy"></li>'; }).join("") + "</ul>";
   var band =
-    '<section class="partners-band" aria-label="' + t("Organizan y apoyan") + '"><div class="wrap"><p class="partners-band__title">' + t("Organizan y apoyan") + '</p></div>' +
-    '<div class="marquee">' + logoList + logoList.replace(/<img /g, '<img aria-hidden="true" ').replace(/alt="[^"]*"/g, 'alt=""') + "</div></section>";
+    '<section class="partners-band" aria-label="' + t("Organizan y apoyan") + '"><div class="wrap"><p class="partners-band__title">' + t("Organizan y apoyan") + '</p>' +
+    logoList + "</div></section>";
 
   var wallFade = '<div class="wall-fade" aria-hidden="true"><img src="assets/fotos/muro-1989-multitud.jpg" srcset="' + fotoSet("assets/fotos/muro-1989-multitud.jpg") + '" sizes="(max-width: 760px) 130vw, 100vw" alt="" width="2000" height="1248" loading="lazy"></div>';
   var footer = band + wallFade +
@@ -260,18 +260,36 @@
       sticky.insertAdjacentHTML("beforeend", '<div class="ttl__progress" aria-hidden="true"><i></i></div>');
       var bar = sticky.querySelector(".ttl__progress i");
       var per = window.innerWidth < 760 ? 45 : 55; // vh de scroll por año
-      box.style.height = "calc(" + (data.length * per) + "vh + 520px)";
+      // Si algún mes no cabe entero en la pantalla, la línea no se queda fija y los meses se cambian pulsando
+      var pista = document.querySelector("[data-ttl-pista]"), textoPista = pista && pista.textContent;
+      var libre = false, ajustar = function () {
+        var antes = idx, alto = 0;
+        box.classList.remove("ttl--libre");
+        data.forEach(function (d, i) { show(i); alto = Math.max(alto, sticky.offsetHeight); });
+        show(antes);
+        libre = alto > window.innerHeight - parseFloat(getComputedStyle(sticky).top);
+        box.classList.toggle("ttl--libre", libre);
+        if (pista) pista.textContent = libre ? t("Pulsa un mes para verlo") : textoPista;
+        box.style.height = libre ? "auto" : "calc(" + (data.length * per) + "vh + 520px)";
+      };
       var onScroll = function () {
+        if (libre) return;
         var r = box.getBoundingClientRect(), total = box.offsetHeight - sticky.offsetHeight - 40;
         var p = Math.max(0, Math.min(1, (-r.top + 120) / Math.max(1, total)));
         bar.style.width = (p * 100) + "%";
         var i = Math.min(data.length - 1, Math.floor(p * data.length));
         if (i !== idx) show(i);
       };
-      window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+      ajustar(); window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+      var ancho = window.innerWidth, altoV = window.innerHeight;
+      window.addEventListener("resize", function () { // la barra del navegador del móvil cambia un poco el alto al bajar; eso no cuenta
+        if (window.innerWidth === ancho && Math.abs(window.innerHeight - altoV) < 120) return;
+        ancho = window.innerWidth; altoV = window.innerHeight; ajustar(); onScroll();
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ajustar(); onScroll(); });
       // Pulsar un año lleva al punto de scroll correspondiente
       years.addEventListener("click", function (e) {
-        var b = e.target.closest("button"); if (!b) return;
+        var b = e.target.closest("button"); if (!b || libre) return;
         var total = box.offsetHeight - sticky.offsetHeight - 40;
         window.scrollTo({ top: box.getBoundingClientRect().top + scrollY - 120 + total * (+b.getAttribute("data-i") + 0.5) / data.length, behavior: "smooth" });
       });
