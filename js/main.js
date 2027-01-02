@@ -30,14 +30,14 @@
   ];
 
   var PARTNERS = [
-    { src: "assets/logos/ministerio-csic-mncn.png", alt: "Ministerio de Ciencia, Innovación y Universidades · CSIC · MNCN", wide: true },
-    { src: "assets/logos/embajada-alemania.png", alt: "Embajada de la República Federal de Alemania" },
-    { src: "assets/logos/daad.png", alt: "DAAD" },
-    { src: "assets/logos/sebbm.png", alt: "SEBBM" },
-    { src: "assets/logos/ajde.jpg", alt: "Academia Joven de España" },
-    { src: "assets/logos/compluemprende.jpg", alt: "Compluemprende · UCM" },
-    { src: "assets/logos/innogate.png", alt: "Innogate to Europe" },
-    { src: "assets/logos/alsa.jpg", alt: "Alsa" }
+    { id: "csic", alt: "Ministerio de Ciencia, Innovación y Universidades · CSIC · MNCN" },
+    { id: "embajada", alt: "Embajada de la República Federal de Alemania" },
+    { id: "daad", alt: "DAAD" },
+    { id: "sebbm", alt: "SEBBM" },
+    { id: "compluemprende", alt: "Compluemprende · UCM" },
+    { id: "ajde", alt: "Academia Joven de España" },
+    { id: "innogate", alt: "Innogate to Europe" },
+    { id: "alsa", alt: "Alsa" }
   ];
 
   var current = (location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -74,7 +74,7 @@
     "</div></header>";
 
   /* ---------- Cinta de partners + pie ---------- */
-  var logoList = "<ul class=\"logos\">" + PARTNERS.map(function (p) { return '<li' + (p.wide ? ' class="wide"' : "") + '><img src="' + p.src + '" alt="' + esc(t(p.alt)) + '" loading="lazy"></li>'; }).join("") + "</ul>";
+  var logoList = '<ul class="logos">' + PARTNERS.map(function (p) { return '<li class="logo--' + p.id + '"><img src="assets/logos/apoyan/' + p.id + '.png" alt="' + esc(t(p.alt)) + '"></li>'; }).join("") + "</ul>";
   var band =
     '<section class="partners-band" aria-label="' + t("Organizan y apoyan") + '"><div class="wrap"><p class="partners-band__title">' + t("Organizan y apoyan") + '</p>' +
     logoList + "</div></section>";
@@ -222,6 +222,21 @@
         if (p < 1) requestAnimationFrame(step); else setTimeout(done, 150);
       })(t0);
     }
+  });
+
+  /* ---------- Logos de quienes organizan y apoyan ---------- */
+  document.querySelectorAll(".logos").forEach(function (ul) {
+    if (!("IntersectionObserver" in window)) return;
+    var li = Array.prototype.slice.call(ul.children), turno = -1, reloj = null;
+    new IntersectionObserver(function (es) {
+      var v = es[es.length - 1].isIntersecting;
+      clearInterval(reloj); reloj = null;
+      if (v) reloj = setInterval(function () { // se enciende uno cada vez, en su color
+        if (ul.matches(":hover")) return;
+        if (li[turno]) li[turno].classList.remove("is-on");
+        turno = (turno + 1) % li.length; li[turno].classList.add("is-on");
+      }, 1300);
+    }, { threshold: 0.35 }).observe(ul);
   });
 
   /* ---------- Línea temporal interactiva ---------- */
