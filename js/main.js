@@ -74,8 +74,7 @@
     "</div></header>";
 
   /* ---------- Cinta de partners + pie ---------- */
-  var logosModo = /[?&]logos=luz/.test(location.search) ? "luz" : "muro"; // BORRADOR: dos propuestas
-  var logoList = '<ul class="logos logos--' + logosModo + '">' + PARTNERS.map(function (p) { return '<li class="logo--' + p.id + '"><img src="assets/logos/apoyan/' + p.id + '.png" alt="' + esc(t(p.alt)) + '"></li>'; }).join("") + '<li class="logo--tu"><a href="' + pag("partners.html") + '">' + t("Hazte partner") + "</a></li></ul>";
+  var logoList = '<ul class="logos">' + PARTNERS.map(function (p) { return '<li class="logo--' + p.id + '"><img src="assets/logos/apoyan/' + p.id + '.png" alt="' + esc(t(p.alt)) + '"></li>'; }).join("") + "</ul>";
   var band =
     '<section class="partners-band" aria-label="' + t("Organizan y apoyan") + '"><div class="wrap"><p class="partners-band__title">' + t("Organizan y apoyan") + '</p>' +
     logoList + "</div></section>";
@@ -227,12 +226,10 @@
 
   /* ---------- Logos de quienes organizan y apoyan ---------- */
   document.querySelectorAll(".logos").forEach(function (ul) {
-    if (!("IntersectionObserver" in window) || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    var li = Array.prototype.slice.call(ul.children), luz = ul.classList.contains("logos--luz"), turno = -1, reloj = null;
-    if (!luz) ul.classList.add("por-caer");
-    new IntersectionObserver(function (es, ob) {
+    if (!("IntersectionObserver" in window)) return;
+    var li = Array.prototype.slice.call(ul.children), turno = -1, reloj = null;
+    new IntersectionObserver(function (es) {
       var v = es[es.length - 1].isIntersecting;
-      if (!luz) { if (v) { ul.classList.add("cae"); ob.disconnect(); } return; }
       clearInterval(reloj); reloj = null;
       if (v) reloj = setInterval(function () { // se enciende uno cada vez, en su color
         if (ul.matches(":hover")) return;
